@@ -136,7 +136,21 @@ Git for Windows 自带的 Git Credential Manager 通常会在第一次通过 HTT
 
 ### 更新技法与独立单页
 
-镜头卡的六秒 A/B 对照、放映室动态实验和分镜试放共用同一套 Canvas 动画。已有镜头的画面可在 [场面与表演](projects/film/馆藏资源/camera-stage.js)、[机位与空间](projects/film/馆藏资源/camera-space.js) 中找到；推近、视差、移焦在 [播放器](projects/film/馆藏资源/lab.js) 中。只改动画动作时，刷新页面即可。新增镜头卡时，用新卡的编号登记动画，再生成独立单页。
+七个分类的每项技法都有六秒 A/B 动画。在技法索引点卡面即可静音预览，点「看 A/B 对照」可以拖动时间、比较同一刻的两种处理。声音类的完整播放器有声音开关。分镜工作台会把同段技法的 B 版并排静音试放，按你设的段落时长播放。
+
+编辑时先在所属分类的 `cards.js` 找技法编号。如果条目有 `demo` 字段，按它的值在[共用播放器](projects/film/馆藏资源/lab.js)中找现有实验。其余按卡片编号到对应脚本修改画面、A/B 按钮和观察提示。
+
+| 分类 | 动画脚本 |
+| --- | --- |
+| 镜头设计 | [机位与空间](projects/film/馆藏资源/camera-space.js)、[场面与表演](projects/film/馆藏资源/camera-stage.js) |
+| 剪辑设计 | [edit-scenes.js](projects/film/馆藏资源/edit-scenes.js) |
+| 叙事结构 | [story-scenes.js](projects/film/馆藏资源/story-scenes.js) |
+| 动画表演 | [acting-scenes.js](projects/film/馆藏资源/acting-scenes.js) |
+| 声音与音乐 | [sound-scenes.js](projects/film/馆藏资源/sound-scenes.js) |
+| 光色与美术 | [light-scenes.js](projects/film/馆藏资源/light-scenes.js) |
+| 纪实与教学 | [documentary-scenes.js](projects/film/馆藏资源/documentary-scenes.js) |
+
+只改已有动画时，保存脚本并刷新页面即可。要添加新技法，在分类数据与对应动画脚本中使用同一个编号，然后生成下面的独立单页。
 
 两个知识库都带有可以单独打开的静态 HTML。若改了知识库的源数据，希望对应的离线单页也同步更新，可在根目录运行相应工具。
 

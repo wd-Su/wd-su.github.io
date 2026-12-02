@@ -136,7 +136,7 @@
         const figure = element("figure");
         const canvas = element("canvas");
         const id = card.demo || card.id;
-        const animated = card.category === "镜头设计" && Object.hasOwn(FilmLab.experiments, id);
+        const animated = Object.hasOwn(FilmLab.experiments, id);
         canvas.width = animated ? 800 : 640;
         canvas.height = animated ? 330 : 184;
         canvas.setAttribute("role", "img");
@@ -144,7 +144,7 @@
         if (animated) motion.push({ ctx: canvas.getContext("2d"), id });
         else window.drawTechnique(canvas, card);
         const caption = element("figcaption", "", card.name);
-        caption.append(element("small", "", animated ? "镜头设计 · 动态示意" : card.category));
+        caption.append(element("small", "", card.category + (animated ? " · 动态示意" : "")));
         figure.append(canvas, caption);
         diagrams.append(figure);
       }

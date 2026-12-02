@@ -33,6 +33,15 @@ DESCRIPTIONS = {
 
 SECTIONS = tuple(DESCRIPTIONS)
 CATEGORIES = tuple(name for name in SECTIONS if name != RECIPE_SECTION)
+SCENE_SCRIPTS = {
+    "镜头设计": ("camera-space.js", "camera-stage.js"),
+    "剪辑设计": ("edit-scenes.js",),
+    "叙事结构": ("story-scenes.js",),
+    "动画表演": ("acting-scenes.js",),
+    "声音与音乐": ("sound-scenes.js",),
+    "光色与美术": ("light-scenes.js",),
+    "纪实与教学": ("documentary-scenes.js",),
+}
 
 
 def filename(name):
@@ -283,15 +292,13 @@ def static_related(card, recipes):
 
 
 def card_page(c, group, i, artwork, recipes):
-    left = section("分镜练习", art(c, artwork) + outlines(c) + paras(c["example"]))
-    scripts = ()
-    if c["category"] == "镜头设计":
-        demo_id = escape(c.get("demo") or c["id"], quote=True)
-        scripts = ("camera-space.js", "camera-stage.js", "lab.js")
-        left = (
-            '<section class="block" hidden><h2>镜头动态对照</h2>'
-            f'<div data-camera-demo="{demo_id}"></div></section>' + left
-        )
+    demo_id = escape(c.get("demo") or c["id"], quote=True)
+    scripts = (*SCENE_SCRIPTS[c["category"]], "lab.js")
+    left = (
+        '<section class="block" hidden><h2>A/B 动画对照</h2>'
+        f'<div data-technique-demo="{demo_id}"></div></section>'
+    )
+    left += section("分镜练习", art(c, artwork) + outlines(c) + paras(c["example"]))
     left += static_related(c, recipes)
     right = section(
         "动手试一次",

@@ -74,8 +74,8 @@ window.FilmLab = (() => {
       "标线出现时，比较运动画面与定格画面，哪一版更容易定位风筝与塔尖的交点？",
     ],
   };
-  const cameraScenes = window.CameraScenes || {};
-  for (const [id, scene] of Object.entries(cameraScenes)) experiments[id] = scene.labels;
+  const scenes = { ...window.CameraScenes, ...window.TechniqueScenes };
+  for (const [id, scene] of Object.entries(scenes)) experiments[id] = scene.labels;
   const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
   const ease = (n) => {
     n = clamp(n);
@@ -492,10 +492,22 @@ window.FilmLab = (() => {
   const paceA = [0, 1, 2, 3, 4, 5, 6],
     paceB = [0, 2.2, 3.8, 4.85, 5.45, 5.8, 6];
   const paraA = [0, 1, 2, 3, 4, 5, 6];
+  const beats = [0, 0.75, 1.5, 2.25, 3, 3.75, 4.5, 5.25];
+  const hornHits = on => on ? [2, 2.62] : [3, 3.62];
+  function soundTrack(g, t, name, hits, length) {
+    rect(g, 0, 282, 800, 48, "#223b3c");
+    label(g, name, 17, 313);
+    const x = time => 128 + 108 * time;
+    line(g, [[x(0), 306], [x(6), 306]], "#8baba3", 2);
+    for (const hit of hits) {
+      rect(g, x(hit), 298, 108 * length, 16, t >= hit && t < hit + length ? "#ffe39c" : "#96bab3");
+    }
+    line(g, [[x(t), 289], [x(t), 321]], "#fff6de", 3);
+  }
   function render(g, id, t, on) {
-    if (Object.hasOwn(cameraScenes, id)) {
+    if (Object.hasOwn(scenes, id)) {
       g.save();
-      cameraScenes[id].draw(g, t, on, drawing);
+      scenes[id].draw(g, t, on, drawing);
       g.restore();
       return;
     }
@@ -510,6 +522,8 @@ window.FilmLab = (() => {
     }
     if (["anticipation", "hold", "foley", "beat"].includes(id)) {
       stage(g, t, id, on);
+      if (id === "foley") soundTrack(g, t, "踏板声", on ? beats : [], 0.11);
+      if (id === "beat") soundTrack(g, t, "节拍", beats, 0.09);
       return;
     }
     if (id === "match") {
@@ -519,6 +533,7 @@ window.FilmLab = (() => {
     if (id === "jcut") {
       if (t < 3) circleScene(g, t, false, true);
       else harbor(g, t, { boatX: 360 + t * 12 });
+      soundTrack(g, t, "汽笛声", hornHits(on), 0.48);
       return;
     }
     if (id === "freeze") {
@@ -597,24 +612,21 @@ window.FilmLab = (() => {
     }
   }
   let ac;
-  function tone(at, f, d, len = 0.16, wave = "sine", amp = 0.09) {
-    if (!ac) return;
-    const o = ac.createOscillator(),
-      v = ac.createGain();
-    o.type = wave;
-    o.frequency.setValueAtTime(f, at);
-    o.frequency.exponentialRampToValueAtTime(Math.max(d, 18), at + len);
-    v.gain.setValueAtTime(0.0001, at);
-    v.gain.exponentialRampToValueAtTime(amp, at + 0.012);
-    v.gain.exponentialRampToValueAtTime(0.0001, at + len);
-    o.connect(v);
-    v.connect(ac.destination);
-    o.start(at);
-    o.stop(at + len + 0.02);
-  }
-  function sounds(id, on) {
-    if (id === "jcut") return [on ? 2 : 3, on ? 2.62 : 3.62];
-    if (id === "beat" || (id === "foley" && on)) return [0, 0.75, 1.5, 2.25, 3, 3.75, 4.5, 5.25];
+  function score(id, on) {
+    if (scenes[id]?.notes) return scenes[id].notes(on);
+    if (id === "jcut") {
+      return hornHits(on).flatMap(at => [
+        {at, f:158, to:150, len:0.43, wave:"sawtooth", amp:0.045},
+        {at, f:239, to:229, len:0.48, amp:0.065},
+      ]);
+    }
+    if (id === "beat") return beats.map(at => ({
+      at, f:at % 1.5 === 0 ? 620 : 450, to:190, len:0.09, wave:"triangle", amp:0.18,
+    }));
+    if (id === "foley" && on) return beats.flatMap(at => [
+      {at, f:142, to:40, len:0.11, wave:"triangle", amp:0.19},
+      {at:at + 0.008, f:610, to:130, len:0.05, wave:"triangle", amp:0.065},
+    ]);
     return [];
   }
   function mount(el, id = "jcut") {
@@ -624,9 +636,43 @@ window.FilmLab = (() => {
       stamp = 0,
       raf = 0,
       sound = false;
-    const soundID = () => ["jcut", "foley", "beat"].includes(id);
+    const soundID = () => Boolean(scenes[id]?.notes) || ["jcut", "foley", "beat"].includes(id);
+    let voices = [];
+    function silence() {
+      for (const voice of voices) {
+        voice.disconnect();
+        voice.stop();
+      }
+      voices = [];
+    }
+    function syncSound() {
+      silence();
+      if (!playing || !sound || !ac) return;
+      const now = ac.currentTime;
+      for (const {at, f, to = f, len = 0.16, wave = "sine", amp = 0.09} of score(id, variant)) {
+        const start = Math.max(at, t);
+        const end = Math.min(at + len, 6);
+        if (end <= start || amp <= 0) continue;
+        const when = now + start - t;
+        const until = now + end - t;
+        const offset = (start - at) / len;
+        const voice = ac.createOscillator();
+        const gain = ac.createGain();
+        voice.type = wave;
+        voice.frequency.setValueAtTime(f * (to / f) ** offset, when);
+        voice.frequency.exponentialRampToValueAtTime(to, until);
+        gain.gain.setValueAtTime(0.0001, when);
+        gain.gain.exponentialRampToValueAtTime(amp * (0.0001 / amp) ** offset, when + Math.min(0.012, (end - start) / 2));
+        gain.gain.exponentialRampToValueAtTime(0.0001, until);
+        voice.connect(gain).connect(ac.destination);
+        voice.onended = () => { voice.disconnect(); gain.disconnect(); };
+        voice.start(when);
+        voice.stop(until);
+        voices.push(voice);
+      }
+    }
     el.innerHTML =
-      '<div class="lab-toggle"></div><div class="screen"><canvas width="800" height="330" role="img"></canvas><span class="screen-tag">原创动态示意</span></div><div class="transport"><button class="play" type="button">▶ 播放</button><input type="range" min="0" max="6" step=".01" value="0" aria-label="演示进度"><output>0.0 / 6 秒</output><button type="button" class="hear"></button></div><div class="edit-track" aria-hidden="true"></div><p class="lab-cue"></p>';
+      '<div class="lab-toggle" role="group" aria-label="选择对照版本"><button type="button" data-variant="0"><b>A</b> <span></span></button><button type="button" data-variant="1"><b>B</b> <span></span></button></div><div class="screen"><canvas width="800" height="330" role="img"></canvas></div><div class="transport"><button class="play" type="button">▶ 播放</button><input type="range" min="0" max="6" step=".01" value="0" aria-label="演示进度"><output>0.0 / 6 秒</output><button type="button" class="hear"></button></div><div class="edit-track" aria-hidden="true"></div><p class="lab-cue"></p>';
     const get = (s) => el.querySelector(s),
       cv = get("canvas"),
       g = cv.getContext("2d"),
@@ -635,24 +681,15 @@ window.FilmLab = (() => {
       out = get("output"),
       hear = get(".hear");
     function panel() {
-      get(".lab-toggle").innerHTML = [false, true]
-        .map(
-          (v, i) =>
-            '<button data-variant="' +
-            i +
-            '" aria-pressed="' +
-            (v === variant) +
-            '"><b>' +
-            "AB"[i] +
-            "</b> " +
-            experiments[id][i + 1] +
-            "</button>",
-        )
-        .join("");
+      for (const button of el.querySelectorAll("[data-variant]")) {
+        const index = Number(button.dataset.variant);
+        button.setAttribute("aria-pressed", String(index === Number(variant)));
+        button.querySelector("span").textContent = experiments[id][index + 1];
+      }
       get(".lab-cue").textContent = experiments[id][3];
       cv.setAttribute("aria-label", experiments[id][0] + "，" + experiments[id][variant ? 2 : 1]);
       hear.hidden = !soundID();
-      hear.textContent = sound ? "声音 开" : "声音 关";
+      hear.textContent = sound ? "关闭声音" : "开启声音";
       hear.setAttribute("aria-pressed", String(sound));
       const marks =
         id === "pace"
@@ -679,24 +716,11 @@ window.FilmLab = (() => {
     function stop() {
       playing = false;
       cancelAnimationFrame(raf);
+      silence();
     }
     function tick(now) {
       if (!playing || !el.isConnected) return;
-      let prev = t;
       t = clamp((now - stamp) / 1000, 0, 6);
-      if (sound && ac) {
-        for (const hit of sounds(id, variant))
-          if (hit >= prev && hit < t) {
-            const a = ac.currentTime;
-            if (id === "jcut") {
-              tone(a, 158, 150, 0.43, "sawtooth", 0.045);
-              tone(a, 239, 229, 0.48, "sine", 0.065);
-            } else if (id === "foley") {
-              tone(a, 142, 40, 0.11, "triangle", 0.19);
-              tone(a + 0.008, 610, 130, 0.05, "triangle", 0.065);
-            } else tone(a, hit % 1.5 === 0 ? 620 : 450, 190, 0.09, "triangle", 0.18);
-          }
-      }
       if (t >= 6) stop();
       paint();
       if (playing) raf = requestAnimationFrame(tick);
@@ -722,6 +746,7 @@ window.FilmLab = (() => {
       if (sound) enable();
       playing = true;
       stamp = performance.now() - t * 1000;
+      syncSound();
       raf = requestAnimationFrame(tick);
       paint();
     };
@@ -729,20 +754,19 @@ window.FilmLab = (() => {
       sound = !sound && enable();
       panel();
       if (sound && !playing) play.click();
+      else syncSound();
     };
     slider.oninput = () => {
       t = Number(slider.value);
       if (playing) stamp = performance.now() - t * 1000;
+      syncSound();
       paint();
     };
     get(".lab-toggle").onclick = (e) => {
       const b = e.target.closest("button");
       if (!b) return;
       variant = b.dataset.variant === "1";
-      if (!Object.hasOwn(cameraScenes, id) && !["push", "parallax", "rack"].includes(id)) {
-        t = 0;
-        stamp = performance.now();
-      }
+      syncSound();
       panel();
       paint();
     };
@@ -764,8 +788,8 @@ window.FilmLab = (() => {
 })();
 
 // Standalone technique pages keep the static storyboard when scripting is disabled.
-for (const host of document.querySelectorAll("[data-camera-demo]")) {
-  const id = host.dataset.cameraDemo;
+for (const host of document.querySelectorAll("[data-technique-demo], [data-camera-demo]")) {
+  const id = host.dataset.techniqueDemo || host.dataset.cameraDemo;
   if (Object.hasOwn(FilmLab.experiments, id)) {
     FilmLab.mount(host, id);
     host.closest("section").hidden = false;

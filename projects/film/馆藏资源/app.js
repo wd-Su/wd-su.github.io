@@ -156,15 +156,51 @@
     pickerCat = "",
     pickerQuery = "";
   const marks = (id) => state.saved.includes(id);
+  let preview = null;
+  let previewFrame = 0;
+  function previewLabel(button, text) {
+    button.querySelector(".preview-label").textContent = text;
+    button.setAttribute("aria-label", text + " · " + byID.get(button.dataset.preview).name);
+  }
+  function pausePreview() {
+    cancelAnimationFrame(previewFrame);
+    if (preview) previewLabel(preview, "▶ 继续预览");
+    preview = null;
+  }
+  function playPreview(button) {
+    const wasPlaying = preview === button;
+    pausePreview();
+    if (wasPlaying) return;
+    preview = button;
+    const c = byID.get(button.dataset.preview);
+    const id = c.demo || c.id;
+    const ctx = button.querySelector("canvas").getContext("2d");
+    const start = performance.now() - Number(button.dataset.time || 0) * 1000;
+    previewLabel(button, "Ⅱ 暂停预览");
+    function tick(now) {
+      const t = Math.min(6, Math.max(0, (now - start) / 1000));
+      ctx.clearRect(0, 0, 800, 330);
+      FilmLab.drawFrame(ctx, id, t, true);
+      button.dataset.time = t < 6 ? t : 0;
+      if (t < 6) previewFrame = requestAnimationFrame(tick);
+      else {
+        preview = null;
+        previewLabel(button, "↻ 重播预览");
+      }
+    }
+    tick(performance.now());
+  }
   function cardHTML(c) {
+    const id = c.demo || c.id;
+    const animated = Object.hasOwn(FilmLab.experiments, id);
+    const thumb = animated
+      ? '<button class="thumb preview" type="button" data-preview="' + c.id + '" aria-label="预览动画 · ' +
+        esc(c.name) + '"><canvas data-poster="' + id + '" width="800" height="330" aria-hidden="true"></canvas>' +
+        '<span class="preview-bar"><b class="preview-label">▶ 预览动画</b><span>6 秒 · 静音</span></span></button>'
+      : '<a class="thumb" href="#card/' + c.id + '" aria-label="查看' + esc(c.name) + '"><canvas data-diagram="' +
+        c.id + '" width="640" height="184" aria-hidden="true"></canvas></a>';
     return (
-      '<article class="card"><a class="thumb" href="#card/' +
-      c.id +
-      '" aria-label="查看' +
-      esc(c.name) +
-      '"><canvas data-diagram="' +
-      c.id +
-      '" width="640" height="184" aria-hidden="true"></canvas></a><div class="card-body"><div class="meta"><i class="dot"></i>' +
+      '<article class="card">' + thumb + '<div class="card-body"><div class="meta"><i class="dot"></i>' +
       esc(c.category) +
       " · " +
       esc(c.effects[0]) +
@@ -176,7 +212,7 @@
       esc(c.summary) +
       '</p></div><div class="card-foot"><a class="text-btn" href="#card/' +
       c.id +
-      '">' + (c.category === "镜头设计" ? "看镜头动画" : "看做法") +
+      (animated ? '/demo">看 A/B 对照' : '">看做法') +
       ' →</a><div class="actions"><button class="mini" data-add="' +
       c.id +
       '">＋ 加入分镜</button><button class="icon-btn" data-save="' +
@@ -192,13 +228,16 @@
     );
   }
   function diagrams() {
+    for (const cv of $$("[data-poster]")) {
+      FilmLab.drawFrame(cv.getContext("2d"), cv.dataset.poster, 2.25, true);
+    }
     for (const cv of $$("[data-diagram]")) {
       const c = byID.get(cv.dataset.diagram);
       if (window.drawTechnique && c) window.drawTechnique(cv, c);
     }
   }
   const hero = () =>
-    '<section class="hero"><div class="hero-text"><div class="kicker">视频创作技法库</div><h1>镜间手册</h1><p>从希望观众看见什么、感到什么出发。选一个手法，看它怎样起作用，再把它放进自己的分镜。</p><div class="actions"><a class="primary" href="#theater/compare">▶ 看同片双剪</a><a class="text-btn" href="#recipes">浏览组合方案 →</a></div></div><a class="hero-media" href="#theater/compare" aria-label="观看同片双剪：草丛里的旁观者"><img src="' +
+    '<section class="hero"><div class="hero-text"><div class="kicker">视频创作技法库</div><h1>镜间手册</h1><p>选一张卡，先看六秒动画，再切换 A/B。比较同一个动作换了拍法、剪点或声音，会给观众什么感受。</p><div class="actions"><button type="button" class="primary" data-action="browse-demos">▶ 浏览技法动画</button><a class="text-btn" href="#recipes">浏览组合方案 →</a></div></div><a class="hero-media" href="#theater/compare" aria-label="观看同片双剪：草丛里的旁观者"><img src="' +
     media("watcher.webp") +
     '" alt="从树枝和前景身影之间望向草地上的兔子"><div class="film-cap"><div><strong>草丛里的旁观者</strong><small>BIG BUCK BUNNY · 三个镜头，两种顺序</small></div><span class="round-play">▶</span></div></a></section>';
   function library(saved = false, queryCat = "") {
@@ -240,6 +279,7 @@
     paintLibrary(saved);
   }
   function paintLibrary(saved = false) {
+    pausePreview();
     const base = sorted.filter((c) => !saved || state.saved.includes(c.id)),
       q = filters.q.trim().toLowerCase();
     const found = base.filter(
@@ -327,7 +367,7 @@
       (marks(c.id) ? "★ 已收藏" : "☆ 收藏技法") +
       '</button><a class="text-btn" href="#mix">打开工作台 →</a></div></div><div class="two-col detail-layout"><div>' +
       (Object.hasOwn(FilmLab.experiments, demo)
-        ? '<section class="block"><h2>' + (c.category === "镜头设计" ? "看镜头怎样变化" : "A/B 动态对照") + '</h2><div id="detail-lab"></div></section>'
+        ? '<section class="block" id="animation"><h2>A/B 动画对照</h2><div id="detail-lab"></div></section>'
         : "") +
       '<section class="block"><h2>分镜练习</h2><div class="diagram"><canvas width="640" height="184" data-diagram="' +
       c.id +
@@ -530,19 +570,18 @@
             related.map((c) => cardLink(c.id)).join(" · ") +
             "</div>"
           : "") +
-        '</div><div><h3 style="margin-bottom:10px">选择实验</h3><div class="demo-menu">' +
-        Object.entries(FilmLab.experiments)
-          .map(
-            ([v, x]) =>
-              '<a class="demo-btn ' +
-              (v === k ? "active" : "") +
-              '" href="#theater/lab/' +
-              v +
-              '">' +
-              esc(x[0]) +
-              "</a>",
-          )
-          .join("") +
+        '</div><div><h3 style="margin-bottom:10px">按分类选动画</h3><div class="demo-groups">' +
+        cats.map(cat => {
+          const group = cards.filter(c => c.category === cat && Object.hasOwn(FilmLab.experiments, c.demo || c.id));
+          const open = group.some(c => (c.demo || c.id) === k);
+          return '<details' + (open ? " open" : "") + '><summary>' + esc(cat) +
+            '<small>' + group.length + '</small></summary><div class="demo-menu">' +
+            group.map(c => {
+              const id = c.demo || c.id;
+              return '<a class="demo-btn' + (id === k ? ' active" aria-current="page' : '') +
+                '" href="#theater/lab/' + id + '">' + esc(c.name) + '</a>';
+            }).join('') + '</div></details>';
+        }).join('') +
         "</div></div></div>";
       lab = FilmLab.mount($("#demo"), k);
     }
@@ -891,6 +930,7 @@
         .join("");
   }
   function route() {
+    pausePreview();
     lab?.stop();
     lab = null;
     const old = activeView;
@@ -933,7 +973,7 @@
       const p = plan();
       main.innerHTML =
         '<a class="back" href="#mix">← 返回工作台修改</a>' +
-        pageTitle(p.name || "未命名分镜", "按段落时长预演拍摄笔记和镜头动画。同段的技法并排展示，方便比较。") +
+        pageTitle(p.name || "未命名分镜", "按段落时长试放各项技法的动画。同段的动画并排播放，拍摄笔记显示在上方。") +
         '<section id="reel-preview"></section>';
       lab = window.mountStoryboard($("#reel-preview"), p, byID);
     } else sources(a === "credits");
@@ -944,6 +984,7 @@
       behavior: "instant",
     });
     if (view === "library" && a) $("#catalog").scrollIntoView({ behavior: "instant" });
+    if (view === "card" && b === "demo") $("#animation")?.scrollIntoView({ behavior: "instant" });
   }
   main.addEventListener("input", (e) => {
     const el = e.target;
@@ -975,6 +1016,12 @@
     const b = e.target.closest("button,[data-back]");
     if (!b) return;
     const d = b.dataset;
+    if (d.preview) return playPreview(b);
+    if (d.action === "browse-demos") {
+      $("#catalog").scrollIntoView({ behavior: "instant" });
+      $("#catalog .categories button")?.focus({preventScroll:true});
+      return;
+    }
     if (d.save) return toggleSave(d.save);
     if (d.add) return addToPlan(d.add);
     if ("cat" in d) {

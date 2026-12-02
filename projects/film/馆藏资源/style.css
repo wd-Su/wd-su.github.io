@@ -478,6 +478,27 @@ input[type="search"] {
   background: var(--mint);
   overflow: hidden;
 }
+.card .preview {
+  padding: 0;
+  border: 0;
+  width: 100%;
+  text-align: left;
+}
+.card .preview:focus-visible {
+  outline-offset: -3px;
+}
+.preview .preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fffef9;
+  background: var(--green);
+  padding: 4px 13px;
+  font-size: 12px;
+}
+.preview-bar span {
+  color: #deeadf;
+}
 .thumb canvas,
 .diagram canvas {
   width: 100%;
@@ -751,16 +772,6 @@ input[type="search"] {
   width: 100%;
   height: auto;
 }
-.screen-tag {
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  color: #fff;
-  background: #253632c9;
-  border-radius: 3px;
-  padding: 2px 6px;
-  font-size: 11px;
-}
 .transport {
   display: flex;
   gap: 9px;
@@ -801,6 +812,22 @@ input[type="search"] {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 7px;
+}
+.demo-groups details {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+.demo-groups summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.demo-groups summary small {
+  margin-left: 8px;
+  color: var(--soft);
+  font-weight: 400;
+}
+.demo-groups .demo-menu {
+  margin-top: 10px;
 }
 .demo-btn {
   padding: 8px 9px;
@@ -1170,7 +1197,7 @@ details > summary {
     left: 14px;
     right: 14px;
   }
-  .thumb canvas {
+  .thumb canvas[data-diagram] {
     max-height: 105px;
   }
   .transport output {
