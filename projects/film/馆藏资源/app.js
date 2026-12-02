@@ -5,6 +5,7 @@
     studies = window.FILM_STUDIES,
     rights = window.FILM_CREDITS;
   const byID = new Map(cards.map((c) => [c.id, c]));
+  const references = window.VIDEO_REFERENCES || [];
   const cats = [
     "镜头设计",
     "剪辑设计",
@@ -175,7 +176,8 @@
       esc(c.summary) +
       '</p></div><div class="card-foot"><a class="text-btn" href="#card/' +
       c.id +
-      '">看做法 →</a><div class="actions"><button class="mini" data-add="' +
+      '">' + (c.category === "镜头设计" ? "看镜头动画" : "看做法") +
+      ' →</a><div class="actions"><button class="mini" data-add="' +
       c.id +
       '">＋ 加入分镜</button><button class="icon-btn" data-save="' +
       c.id +
@@ -296,8 +298,10 @@
       main.innerHTML = empty("没有找到这项技法。") + '<a href="#library">返回索引</a>';
       return;
     }
+    const demo = c.demo || c.id;
     const matches = recipes.filter((r) => r.segments.some((s) => s.ids.includes(c.id))),
       films = studies.filter((s) => s.tags.includes(c.id));
+    const relatedVideos = references.filter((v) => v.cards?.includes(c.id) && v.url !== c.source.url);
     main.innerHTML =
       '<a class="back" data-back href="#library">← 返回技法索引</a><div class="detail-top"><div class="meta"><a class="jump-link" href="#library/' +
       encodeURIComponent(c.category) +
@@ -321,7 +325,11 @@
       marks(c.id) +
       '">' +
       (marks(c.id) ? "★ 已收藏" : "☆ 收藏技法") +
-      '</button><a class="text-btn" href="#mix">打开工作台 →</a></div></div><div class="two-col detail-layout"><div><section class="block"><h2>分镜练习</h2><div class="diagram"><canvas width="640" height="184" data-diagram="' +
+      '</button><a class="text-btn" href="#mix">打开工作台 →</a></div></div><div class="two-col detail-layout"><div>' +
+      (Object.hasOwn(FilmLab.experiments, demo)
+        ? '<section class="block"><h2>' + (c.category === "镜头设计" ? "看镜头怎样变化" : "A/B 动态对照") + '</h2><div id="detail-lab"></div></section>'
+        : "") +
+      '<section class="block"><h2>分镜练习</h2><div class="diagram"><canvas width="640" height="184" data-diagram="' +
       c.id +
       '" role="img" aria-label="' +
       esc(c.name + "概念图") +
@@ -332,9 +340,6 @@
         .map((b, i) => '<div class="beat-cell"><small>' + two(i + 1) + "</small>" + esc(b) + "</div>")
         .join("") +
       "</div></section>" +
-      (c.demo && FilmLab.experiments[c.demo]
-        ? '<section class="block"><h2>A/B 动态对照</h2><div id="detail-lab"></div></section>'
-        : "") +
       '</div><div><section class="block"><h2>动手试一次</h2><ol>' +
       c.steps.map((s) => "<li>" + esc(s) + "</li>").join("") +
       '</ol></section><section class="block"><h2>常见失效</h2><p>' +
@@ -344,6 +349,9 @@
       "</p><p>" +
       ext(c.source.url, c.source.title) +
       "</p></section>" +
+      (relatedVideos.length
+        ? '<section class="block"><h2>相关参考视频</h2>' + relatedVideos.map((v) => '<p>' + ext(v.url, v.title) + '</p><p>' + esc(v.watch) + '</p>').join("") + '</section>'
+        : "") +
       (films.length
         ? '<section class="block"><h2>本地片段</h2>' +
           films
@@ -370,7 +378,7 @@
         : "") +
       "</div></div>";
     diagrams();
-    if ($("#detail-lab")) lab = FilmLab.mount($("#detail-lab"), c.demo);
+    if ($("#detail-lab")) lab = FilmLab.mount($("#detail-lab"), demo);
   }
   function credit(name) {
     const c = rights[name];
@@ -391,7 +399,7 @@
     );
   }
   function theater(tab = "compare", id = "") {
-    if (!["compare", "film", "lab"].includes(tab)) tab = "compare";
+    if (!["compare", "film", "lab", "refs"].includes(tab)) tab = "compare";
     main.innerHTML =
       pageTitle("放映室", "先完整看一遍，再按观察点重播。原片、重剪与动态示意都可以离线观看。") +
       '<nav class="subnav" aria-label="放映室内容">' +
@@ -399,6 +407,7 @@
         ["compare", "同片双剪"],
         ["film", "原片精读"],
         ["lab", "动态实验"],
+        ["refs", "参考片单"],
       ]
         .map(
           ([v, t]) =>
@@ -501,9 +510,17 @@
           v.currentTime = Number(b.dataset.cue);
           v.play().catch(() => {});
         };
+    } else if (tab === "refs") {
+      area.innerHTML = '<h2 class="panel-title">参考片单</h2><p class="muted">打开片名看原作，再按下面的问题重看片段。</p>' +
+        (references.length ? references.map((v) => {
+          const links = (v.cards || []).map(cardLink).filter(Boolean);
+          return '<article class="source-item"><h3>' + ext(v.url, v.title) +
+            '</h3><p>' + esc(v.watch) + '</p>' +
+            (links.length ? '<div class="actions">' + links.join(" · ") + '</div>' : '') + '</article>';
+        }).join("") : empty("片单里还没有视频。"));
     } else {
       const k = Object.hasOwn(FilmLab.experiments, id) ? id : "jcut",
-        related = cards.filter((c) => c.demo === k);
+        related = cards.filter((c) => (c.demo || c.id) === k);
       area.innerHTML =
         '<div class="demo-layout"><div><h2 class="panel-title">' +
         esc(FilmLab.experiments[k][0]) +
@@ -658,7 +675,7 @@
     main.innerHTML =
       pageTitle(
         "组合工作台",
-        "把同时发生的手法放在同一段。用段落时长安排节奏，完成后导出一份能带去拍摄的分镜单。",
+        "把想拍的画面排成时间表。例如先用全景交代车站，再切乘客捏紧车票的手，让汽笛提前响起。试放时看每段图解停留多久，导出的清单可以带去拍摄或剪辑。",
       ) +
       '<div class="actions" style="margin-bottom:20px"><a class="primary" href="#recipes">选用现成组合（' +
       recipes.length +
@@ -916,7 +933,7 @@
       const p = plan();
       main.innerHTML =
         '<a class="back" href="#mix">← 返回工作台修改</a>' +
-        pageTitle(p.name || "未命名分镜", "按你设定的时长试放每段技法图与拍摄笔记。") +
+        pageTitle(p.name || "未命名分镜", "按段落时长预演拍摄笔记和镜头动画。同段的技法并排展示，方便比较。") +
         '<section id="reel-preview"></section>';
       lab = window.mountStoryboard($("#reel-preview"), p, byID);
     } else sources(a === "credits");

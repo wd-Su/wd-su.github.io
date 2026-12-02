@@ -74,6 +74,8 @@ window.FilmLab = (() => {
       "标线出现时，比较运动画面与定格画面，哪一版更容易定位风筝与塔尖的交点？",
     ],
   };
+  const cameraScenes = window.CameraScenes || {};
+  for (const [id, scene] of Object.entries(cameraScenes)) experiments[id] = scene.labels;
   const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
   const ease = (n) => {
     n = clamp(n);
@@ -110,6 +112,28 @@ window.FilmLab = (() => {
     points.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
     g.stroke();
   }
+  function label(g, text, x, y, {size = 20, color = "#fff6de", align = "left"} = {}) {
+    g.save();
+    g.font = size + 'px "Microsoft YaHei", sans-serif';
+    g.fillStyle = color;
+    g.textAlign = align;
+    g.fillText(text, x, y);
+    g.restore();
+  }
+  function person(g, x, y, scale = 1, color = "#ddaa70") {
+    g.save();
+    g.translate(x, y);
+    g.scale(scale, scale);
+    g.lineCap = "round";
+    oval(g, 0, -87, 11, 12, color);
+    poly(g, [[-11, -71], [10, -71], [15, -31], [-14, -31]], color);
+    line(g, [[-8, -35], [-12, -4]], color, 7);
+    line(g, [[8, -35], [13, -4]], color, 7);
+    line(g, [[-9, -65], [-18, -45], [-17, -34]], color, 6);
+    line(g, [[9, -65], [17, -48], [19, -36]], color, 6);
+    g.restore();
+  }
+  const drawing = { rect, oval, line, poly, ease, label, person };
   function layer(g, scale, dx, blur, draw) {
     g.save();
     g.translate(420 + dx, 205);
@@ -469,6 +493,12 @@ window.FilmLab = (() => {
     paceB = [0, 2.2, 3.8, 4.85, 5.45, 5.8, 6];
   const paraA = [0, 1, 2, 3, 4, 5, 6];
   function render(g, id, t, on) {
+    if (Object.hasOwn(cameraScenes, id)) {
+      g.save();
+      cameraScenes[id].draw(g, t, on, drawing);
+      g.restore();
+      return;
+    }
     if (["push", "parallax", "rack"].includes(id)) {
       harbor(g, t, {
         push: id === "push" && on ? ease(t / 5.5) * 0.8 : 0,
@@ -709,8 +739,10 @@ window.FilmLab = (() => {
       const b = e.target.closest("button");
       if (!b) return;
       variant = b.dataset.variant === "1";
-      t = 0;
-      stamp = performance.now();
+      if (!Object.hasOwn(cameraScenes, id) && !["push", "parallax", "rack"].includes(id)) {
+        t = 0;
+        stamp = performance.now();
+      }
       panel();
       paint();
     };
@@ -728,5 +760,14 @@ window.FilmLab = (() => {
       },
     };
   }
-  return { experiments, mount };
+  return { experiments, mount, drawFrame: render };
 })();
+
+// Standalone technique pages keep the static storyboard when scripting is disabled.
+for (const host of document.querySelectorAll("[data-camera-demo]")) {
+  const id = host.dataset.cameraDemo;
+  if (Object.hasOwn(FilmLab.experiments, id)) {
+    FilmLab.mount(host, id);
+    host.closest("section").hidden = false;
+  }
+}

@@ -206,7 +206,10 @@ def stamp(n):
     return f"{n//60:02}:{n%60:02}"
 
 
-def shell(title, cat, main, foot):
+def shell(title, cat, main, foot, scripts=()):
+    script_tags = "".join(
+        f'<script defer src="../馆藏资源/{name}"></script>\n' for name in scripts
+    )
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -219,7 +222,7 @@ def shell(title, cat, main, foot):
 <style>
 body{{overflow-wrap:anywhere}}.paper{{width:min(1120px,calc(100% - 32px));margin:auto}}.actions,.chips{{margin-block:12px}}.plate{{display:block;width:100%;height:auto}}.thumb .plate{{aspect-ratio:80/23}}.current-section{{font-weight:700;color:var(--ink)}}.more-links{{display:flex;flex-wrap:wrap;gap:6px 16px}}.more-links .source-link{{display:inline-block}}.source-link{{overflow-wrap:anywhere}}.segment + .segment{{margin-top:10px}}.segment .chips{{margin-bottom:0}}.timeline h3{{margin-bottom:6px}}.timeline .timecode{{margin-right:.75em}}.card-body h2{{font:700 21px/1.45 var(--serif);margin:4px 0}}.static-footer{{justify-content:space-between;align-items:flex-start}}.static-footer a:last-child{{margin-left:0}}.recipe-list{{margin-top:14px}}.block,.segment{{break-inside:avoid}}@media print{{header,footer,.actions,.skip{{display:none}}main{{padding:0}}.wrap,.paper{{width:100%}}.two-col{{display:block}}.plate{{max-width:14cm}}}}
 </style>
-</head>
+{script_tags}</head>
 <body>
 <a class="skip" href="#content">跳至内容</a>
 <header><div class="top paper"><a class="brand" href="../index.html"><i class="logo" aria-hidden="true"></i><strong>镜间手册</strong></a>
@@ -281,6 +284,14 @@ def static_related(card, recipes):
 
 def card_page(c, group, i, artwork, recipes):
     left = section("分镜练习", art(c, artwork) + outlines(c) + paras(c["example"]))
+    scripts = ()
+    if c["category"] == "镜头设计":
+        demo_id = escape(c.get("demo") or c["id"], quote=True)
+        scripts = ("camera-space.js", "camera-stage.js", "lab.js")
+        left = (
+            '<section class="block" hidden><h2>镜头动态对照</h2>'
+            f'<div data-camera-demo="{demo_id}"></div></section>' + left
+        )
     left += static_related(c, recipes)
     right = section(
         "动手试一次",
@@ -303,6 +314,7 @@ def card_page(c, group, i, artwork, recipes):
         + right
         + "</div></div>",
         siblings(group, i),
+        scripts=scripts,
     )
 
 
@@ -478,7 +490,8 @@ def synchronize(root, pages):
             previous = target.read_text(encoding="utf-8-sig")
             if not generated_html(target, previous):
                 raise ValueError(f"已存在非生成页面，保留原文件并停止：{target}")
-            if previous == content:
+            # Adopt legacy pages when their content changes, without rewriting for the marker alone.
+            if previous == content or previous == content.replace(GENERATOR_MARK + "\n", "", 1):
                 continue
         elif target.exists():
             raise ValueError(f"目标位置不是文件：{target}")

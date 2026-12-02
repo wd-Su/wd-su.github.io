@@ -110,6 +110,8 @@
     let playing = false;
     let frame = 0;
     let lastTenth = -1;
+    let motion = [];
+    let lastMotionFrame = -1;
     const listeners = new AbortController();
 
     function showSegment(i) {
@@ -124,6 +126,8 @@
       notes.textContent = seg.note;
       notes.hidden = !seg.note;
       diagrams.replaceChildren();
+      motion = [];
+      lastMotionFrame = -1;
       if (!seg.cards.length) {
         diagrams.append(element("p", "muted", "此段尚未添加技法。"));
         return;
@@ -131,13 +135,16 @@
       for (const card of seg.cards) {
         const figure = element("figure");
         const canvas = element("canvas");
-        canvas.width = 640;
-        canvas.height = 184;
+        const id = card.demo || card.id;
+        const animated = card.category === "镜头设计" && Object.hasOwn(FilmLab.experiments, id);
+        canvas.width = animated ? 800 : 640;
+        canvas.height = animated ? 330 : 184;
         canvas.setAttribute("role", "img");
         canvas.setAttribute("aria-label", card.name + "，" + card.summary);
-        window.drawTechnique(canvas, card);
+        if (animated) motion.push({ ctx: canvas.getContext("2d"), id });
+        else window.drawTechnique(canvas, card);
         const caption = element("figcaption", "", card.name);
-        caption.append(element("small", "", card.category));
+        caption.append(element("small", "", animated ? "镜头设计 · 动态示意" : card.category));
         figure.append(canvas, caption);
         diagrams.append(figure);
       }
@@ -151,6 +158,17 @@
         if (i < 0) i = segments.length - 1;
       }
       if (i !== active) showSegment(i);
+      // Stretch each silent technique example to the duration chosen for this segment.
+      const elapsed = position - segments[i].start;
+      const motionFrame = Math.floor(elapsed * 24);
+      if (motion.length && motionFrame !== lastMotionFrame) {
+        const demoTime = 6 * elapsed / segments[i].duration;
+        for (const {ctx, id} of motion) {
+          ctx.clearRect(0, 0, 800, 330);
+          FilmLab.drawFrame(ctx, id, demoTime, true);
+        }
+        lastMotionFrame = motionFrame;
+      }
       const tenth = Math.floor(position * 10);
       if (tenth === lastTenth) return;
       lastTenth = tenth;
