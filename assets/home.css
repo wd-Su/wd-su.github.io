@@ -1,0 +1,92 @@
+:root {
+  color-scheme: light;
+  --paper: #f6f7f5;
+  --ink: #162724;
+  --muted: #46594f;
+  --line: #c9d2c9;
+  --accent: #205845;
+  --serif: "STZhongsong", "Songti SC", SimSun, serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.7 "Inter", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+}
+
+.page {
+  width: min(72rem, 100%);
+  margin: auto;
+  padding: clamp(1.6rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem) 2rem;
+}
+
+.masthead {
+  padding: 0 0 clamp(1.2rem, 3vw, 2.4rem);
+  border-bottom: 2px solid var(--ink);
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h3 { font-family: var(--serif); line-height: 1.16; }
+h1 { font-size: clamp(2.6rem, 6.7vw, 5.2rem); letter-spacing: -.055em; }
+h2 { font-size: clamp(1.13rem, 2vw, 1.4rem); margin: 1.5rem 0 1rem; }
+h3 { font-size: clamp(1.9rem, 3vw, 2.65rem); margin: .25rem 0 .75rem; }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.65rem);
+}
+
+.project-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.project-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.16;
+  object-fit: cover;
+  background: #e4e9e3;
+}
+
+.project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1rem, 2.4vw, 1.7rem);
+}
+
+.category { color: var(--muted); font-size: .88rem; }
+.description { color: var(--muted); margin-bottom: 1.25rem; }
+.open-label {
+  margin-top: auto;
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+.project-card:focus-within, .project-card:hover { border-color: var(--accent); }
+a:focus-visible { outline: 3px solid #ac542e; outline-offset: 3px; }
+footer {
+  margin-top: 2.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: .8125rem;
+  color: var(--muted);
+}
+footer a { color: var(--accent); text-underline-offset: .2em; }

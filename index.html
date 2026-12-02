@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f5">
+    <title>个人主页 · 项目与知识库</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./assets/home.css">
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <h1>个人主页</h1>
+      </header>
+
+      <!-- 将来写个人介绍时，可以在页首和项目目录之间添加一个 section。 -->
+      <main>
+        <section aria-labelledby="projects-heading">
+          <h2 id="projects-heading">项目与知识库</h2>
+          <div class="project-grid">
+            <!-- 新项目：复制一个完整的 article，修改链接、封面和文案。 -->
+            <article class="project-card">
+              <a class="project-link" href="./projects/film/index.html">
+                <img class="cover" src="./projects/film/放映室/city.webp" alt="">
+                <div class="project-body">
+                  <p class="category">视频创作</p>
+                  <h3>镜间手册</h3>
+                  <p class="description">看同一组镜头怎样剪出不同感受，把镜头、声音和叙事手法编进自己的分镜。</p>
+                  <span class="open-label">进入视频技法库</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="project-card">
+              <a class="project-link" href="./projects/animation/index.html">
+                <img class="cover" src="./projects/animation/馆藏资源/封面.webp" alt="">
+                <div class="project-body">
+                  <p class="category">视觉设计</p>
+                  <h3>形色档案</h3>
+                  <p class="description">翻看风格、配色、文字排版与页面结构的样本，挑出元素，试着搭配在一起。</p>
+                  <span class="open-label">进入视觉样本库</span>
+                </div>
+              </a>
+            </article>
+          </div>
+        </section>
+      </main>
+      <footer>
+        视频库封面取自《Tears of Steel》，(CC) Blender Foundation | mango.blender.org。
+        <a href="./projects/film/index.html#sources/credits">素材与授权</a>
+      </footer>
+    </div>
+  </body>
+</html>
