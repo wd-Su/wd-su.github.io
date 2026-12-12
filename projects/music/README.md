@@ -21,7 +21,7 @@
 - [Slow Motion](https://wd-su.github.io/projects/music/#track/slow-motion) 由 Jonah Marais 与 Ryan Lewis 演绎。适合用人声和慢镜头突出人物动作。[Apple Music 原曲](https://music.apple.com/us/song/1775706905)
 - [Time Corridor](https://wd-su.github.io/projects/music/#track/time-corridor) 收录于 Silent Rift Music 的《Eternal Signals》。适合从狭窄空间切到远景。[Amazon Music 原曲](https://music.amazon.co.uk/tracks/B0GTNBZ633)
 
-这两首标为「另需授权」，只提供来源链接。若要把录音用于视频，请另行确认授权。
+点开这两首歌，选择「官方试听」后才会加载 [Apple Music 播放器](https://support.apple.com/zh-cn/guide/music-web/-apdm0783785d/web)。可播放范围取决于所在地区与账号。无法加载时可使用曲源链接。两首均标为「另需授权」，用于视频配乐前请另行取得许可。
 
 ## 用自己的视频试听
 
@@ -31,6 +31,6 @@
 
 ## 来源与文件
 
-站内样曲采用 AI 辅助作曲和程序合成，供试听与试剪。外部曲目仅收录原页和许可信息。点曲名展开详情，按作品页要求署名，并补充截取、循环、淡出等实际改动。发布前请核对[曲源与授权](https://wd-su.github.io/projects/music/#guide)。
+站内样曲采用 AI 辅助作曲和程序合成，供试听与试剪。本站不托管外部录音，也不会将这些录音打包进选集。点曲名展开详情，按作品页要求署名，并补充截取、循环、淡出等实际改动。发布前请核对[曲源与授权](https://wd-su.github.io/projects/music/#guide)。
 
-[曲目数据](tracks.js) · [站内音频](audio/) · [封面插画](art/) · [检索与播放器](app.js) · [对画试听脚本](studio.js)
+[曲目数据](tracks.js) · [站内音频](audio/) · [封面插画](art/) · [检索与播放器](app.js) · [对画试听脚本](studio.js) · [官方播放器](official-player.js)
