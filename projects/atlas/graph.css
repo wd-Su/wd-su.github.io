@@ -1,0 +1,117 @@
+/* 画布与不同层级的节点 */
+#atlasGraph{display:contents}
+#graphTools,#graphZoom,#graphHint,#relations{display:none}
+.graph-mode #relations{display:flex;align-items:center;gap:6px;background:#fffefbf2;border:1px solid #c8d0c6;border-radius:6px;position:absolute;left:7px;top:3px;height:33px;padding-inline:10px;z-index:2;font-size:12px;color:#2e4c42}
+#relations:before{content:"";width:15px;border-top:2px dashed currentColor}
+.graph-mode #relations[aria-pressed=true]{color:#fff;background:#1b433b}
+.connections .g-flow{opacity:.4;color:#687e77}
+.connections .g-flow>text{display:none}
+.connections .g-flow.marked{color:#a94027;opacity:.92}
+#found .g-result{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+#found .g-result a{flex:1;border:0;min-width:0}
+.g-result button{color:#155344;padding:2px 8px;border-radius:4px;background:#e7eee6;font-size:12px}
+.g-result button:hover{background:#155344;color:white}
+.graph-mode #atlasGraph{position:relative;display:block;flex:1;min-height:0;margin:5px -13px 5px}
+.graph-mode .at-map{padding:15px 19px 12px;min-width:0}
+.graph-mode #network{min-height:0;margin:0;display:block;position:absolute;inset:0;overflow:hidden}
+.graph-mode #network>svg{display:block;width:100%;height:100%;cursor:grab;user-select:none;touch-action:none;-webkit-user-select:none}
+.graph-mode #network .g-drag,.graph-mode #network .g-drag .g-node{cursor:grabbing}
+.graph-mode #graphTools,.graph-mode #graphZoom{position:absolute;z-index:2;display:flex;align-items:center;gap:0;background:#fffefbf2;box-shadow:0 1px 3px #3746350d;border:1px solid #c8d0c6;border-radius:6px}
+.graph-mode #graphZoom{right:6px;bottom:3px}
+.graph-mode #graphTools{right:6px;top:3px}
+#graphTools button,#graphZoom button{display:grid;place-items:center;min-width:32px;height:31px;padding-inline:7px;font-size:12px;color:#2e4c42}
+#graphTools svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;fill:none;stroke-linecap:round}
+#graphTools button+button,#graphZoom button+button{border-left:1px solid #dce0d6}
+#graphTools button:hover,#graphZoom button:hover,#graphTools [aria-pressed=true]{background:#dde7dc;color:#162f28}
+#graphZoom #zoomOut,#graphZoom #zoomIn{font:20px/1 Arial}
+#graphZoom #scale{min-width:49px;font:12px Consolas,monospace}
+.graph-mode #graphHint{display:block;position:absolute;bottom:8px;left:12px;font-size:12px;color:#586b63;pointer-events:none}
+.graph-mode{height:clamp(560px,65vh,675px);position:relative}
+.graph-mode #spot{min-width:0;min-height:0;overflow:auto}
+.graph-mode #spot .at-label{padding:15px 19px;flex:none}
+.graph-mode #spot .at-art{flex:none;height:clamp(135px,19vh,198px)}
+.graph-mode #spot .at-info{gap:9px;padding:17px 19px;min-width:0}
+.graph-mode #spot h2,.graph-mode #spot p{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.graph-mode #spot h2{-webkit-line-clamp:2;font-size:25px;line-height:1.28}
+.graph-mode #spot p{-webkit-line-clamp:3;white-space:pre-line;font-size:13px}
+.graph-mode #spot .at-action{width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.graph-mode #keys{min-height:37px;gap:6px;line-height:1.4;flex-shrink:0}
+.graph-mode #keys button{padding:1px;max-width:138px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.g-routes,.g-pager{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--muted)}
+.graph-mode #keys .g-routes button{color:var(--muted);font-size:12px}
+.g-breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.g-shortcuts{display:flex;align-items:flex-start;flex-wrap:wrap;gap:5px;margin:3px 0 5px;max-height:108px;overflow:auto}
+.g-shortcuts button{text-align:left;min-width:0;max-width:100%;font-size:12px;color:var(--ink2);background:color-mix(in srgb,var(--ink2) 7%,#fff);border-radius:4px;padding:4px 8px;overflow-wrap:anywhere}
+.g-shortcuts small{font-size:11px;opacity:.8;font-family:monospace}
+.g-shortcuts button:hover{color:white;background:var(--ink2)}
+.g-breadcrumbs button:hover{text-decoration:underline}
+.g-iswide{overflow:hidden}
+.g-wide.graph-mode{position:fixed;inset:12px;z-index:50;width:auto;height:auto;box-shadow:0 0 0 20px #193528b3}
+.g-wide.graph-mode #spot .at-art{height:29vh}
+.g-wide.graph-mode .g-shortcuts{max-height:29vh}
+.g-node{cursor:pointer;outline:none;color:var(--g);transition:opacity .18s}
+.g-node text,.connections text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:currentColor;font-weight:630}
+.g-node .g-target{fill:transparent;stroke:transparent;stroke-width:3}
+.g-aura{fill:none;stroke:var(--g);stroke-width:2;opacity:0}
+.g-body{fill:#fffefa;stroke:var(--g);stroke-width:1.5}
+.g-root .g-body,.g-group .g-body{fill:var(--g);stroke-width:1}
+.g-root text,.g-group text{color:white}
+.g-root .g-count{font-size:11px;font-weight:450;fill:#e6f2ec}
+.g-topic .g-body{fill:color-mix(in srgb,var(--g) 15%,#fff)}
+.g-topic text,.g-section text,.g-item text{fill:color-mix(in srgb,var(--g) 75%,#000)}
+.g-group text{letter-spacing:.02em}
+.g-node.g-group .g-aura{opacity:.17;stroke-width:1.4}
+.g-node.g-root .g-aura{opacity:.4;stroke-width:1}
+.g-item .g-body{stroke-width:1.2;stroke-dasharray:3 2;fill:#fff}
+.g-node.g-item text{font-weight:520;font-size:12px}
+.g-section .g-body{stroke-width:1.4}
+.g-badge circle{fill:#fffefa;stroke:var(--g);stroke-width:1.2}
+.g-badge path{stroke:var(--g);stroke-width:1.8;fill:none;stroke-linecap:round}
+.g-node.g-mute{opacity:.55}
+.g-node.picked .g-aura{opacity:.88;stroke-width:2}
+.g-node.picked .g-body{stroke-width:2.6}
+.g-node.picked:not(.g-root):not(.g-group) .g-body{fill:color-mix(in srgb,var(--g) 24%,#fff)}
+.g-node:hover .g-aura,.g-node:focus-visible .g-aura{opacity:1;stroke-width:3}
+.g-node:focus-visible .g-aura{stroke-dasharray:4 3}
+.connections{pointer-events:none}
+.g-edge,.g-extra{opacity:.5;color:var(--g)}
+.g-edge path,.g-extra path{fill:none;stroke:currentColor;stroke-width:1.35}
+.g-extra path{stroke-dasharray:4 4}
+.connections .g-tip{fill:currentColor;stroke:none}
+.connections .marked{opacity:.96}
+.connections .marked>path:first-child{stroke-width:2}
+.connections .direct>path:first-child{stroke-width:2.1}
+.connections text{font-size:11px;fill:#344c45;paint-order:stroke;stroke:#f5f5ed;stroke-width:7;stroke-linejoin:round;display:none;letter-spacing:.06em;font-weight:500}
+.connections .direct text,.connections .g-extra text{display:block}
+@media(max-width:1080px){.graph-mode .at-map{padding:13px 14px 9px}.graph-mode #atlasGraph{margin-inline:-9px}}
+@media(max-width:920px){
+ .graph-mode{height:auto;grid-template-rows:clamp(485px,60vh,640px) auto}
+ .graph-mode #spot{display:grid;grid-template-columns:27% minmax(0,1fr);max-height:290px;align-items:stretch}
+ .graph-mode #spot>.at-label{display:none}
+ .graph-mode #spot .at-art,.g-wide.graph-mode #spot .at-art{height:100%;min-height:130px}
+ .graph-mode #spot .at-info{gap:5px;padding:13px 16px}
+ .graph-mode #spot h2{font-size:20px}
+ .g-shortcuts{max-height:64px;gap:4px}
+ .g-wide.graph-mode{grid-template-rows:minmax(250px,1fr) auto;overflow:auto}
+ .g-wide.graph-mode #spot{max-height:32dvh}
+ .g-wide.graph-mode .g-shortcuts{max-height:58px}
+}
+@media(max-width:565px){
+ .graph-mode{grid-template-rows:clamp(530px,68dvh,680px) auto}
+ .graph-mode #spot{display:flex;max-height:none}
+ .graph-mode #spot .at-art{display:none}
+ .graph-mode .at-map{padding:9px 11px 10px}
+ .graph-mode #atlasGraph{margin:5px -9px 2px}
+ .graph-mode #graphTools,.graph-mode #graphZoom{right:7px}
+ #graphZoom button,#graphTools button{height:32px;min-width:32px}
+ .graph-mode #graphHint{left:10px;font-size:11px;max-width:calc(100% - 137px)}
+ .graph-mode #keys{font-size:12px;gap:3px 6px;min-height:33px}
+ .graph-mode #keys button{max-width:93px}
+ .g-routes{display:none}
+ .graph-mode #spot .at-info{padding:12px 15px;gap:6px}.graph-mode #spot .at-action{padding-top:7px}
+ .g-wide.graph-mode{inset:0;border:0;border-radius:0}
+ .g-wide.graph-mode #spot p,.g-wide.graph-mode .g-shortcuts{display:none}
+ .graph-mode #mapTip{display:block;font-size:0}
+ .graph-mode #mapTip:after{content:"双指缩放";font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.g-node{transition:none}}
