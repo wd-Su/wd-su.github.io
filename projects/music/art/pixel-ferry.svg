@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="720" viewBox="0 0 720 720">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="1.2 1.4 1.4 0 -1.5  1.2 1.4 1.4 0 -1.5  1.2 1.4 1.4 0 -1.5  0 0 0 0 1"/>
+    </filter>
+    <pattern id="paper" width="144" height="144" patternUnits="userSpaceOnUse">
+      <rect width="144" height="144" filter="url(#grain)" opacity="0.105"/>
+    </pattern>
+    <path id="cloud" fill="#ffefd0" d="M0 8v-2h5v-2h3V2h2V0h10v2h3v3h5v2h4v1z"/>
+    <path id="spark" fill="#fff9d6" d="M0-2h1v2h2v1H1v2H0V1h-2V0h2z"/>
+    <path id="gull" d="M0 0h3v1h1v1h1V1h1V0h3v1H7v1H6v1H3V2H2V1H0z"/>
+    <path id="panel" d="M0 0h5v4H0z"/>
+    <path id="ring" fill="#ffd36a" d="M0 0h2v1h1v2H2v1H0V3h-1V1h1z"/>
+  </defs>
+  <g transform="scale(8)" shape-rendering="crispEdges" fill="#103958">
+    <path fill="#52d2cb" d="M0 0h90v90H0z"/>
+    <path fill="#96e2cf" d="M0 31h90v20H0z"/>
+    <path fill="#ffd354" d="M60 6h10v1h3v2h3v2h2v3h2v3h1v10h-1v3h-2v3h-2v2h-3v2h-3v1H60v-1h-3v-2h-3v-2h-2v-3h-2v-3h-1V17h1v-3h2v-3h2V9h3V7h3z"/>
+    <use xlink:href="#cloud" x="-1" y="10"/>
+    <use xlink:href="#cloud" x="68" y="22"/>
+    <path fill="#ffefd0" d="M0 20h19v1H0zm62 12h25v1H62zM13 25h12v1H13z"/>
+    <use xlink:href="#gull" x="22" y="9"/>
+    <use xlink:href="#gull" x="36" y="11"/>
+    <use xlink:href="#gull" x="56" y="21"/>
+    <path fill="#43979c" d="M0 34h4v2h5v3h4v2h6v2h9v8H0zm90 3h-7v2h-6v2h-4v2h-4v2h-8v6h29z"/>
+    <path fill="#207c91" d="M0 40h6v3h5v2h5v2h9v3H0zm90 2h-3v2h-8v3H68v3h22z"/>
+    <path fill="#f45f3a" d="M78 30h4v2h1v2h-6v-2h1z"/>
+    <path fill="#fff2cd" d="M78 34h4v10h-4z"/>
+    <path d="M77 35h6v1h-6zm-1 8h8v1h-8z"/>
+    <path fill="#f45f3a" d="M78 38h4v2h-4z"/>
+    <path fill="#116794" d="M0 49h90v41H0z"/>
+    <path fill="#1f94aa" d="M0 50h90v11H0z"/>
+    <path fill="#55c3c3" d="M0 49h90v1H0zm7 4h23v1H7zm55 1h20v1H62zm20 3h8v1h-8zM0 60h16v1H0z"/>
+    <path fill="#fff2ce" d="M30 28v-2h-5v-2h-4v-2h6v2h5v2h2v2zM16 20h3v2h-3z"/>
+    <path d="M25 41V28h12v13zm23 0V17h2v24zm-2-19h6v2h-6z"/>
+    <path fill="#f45f3a" d="M25 32h12v7H25zM48 17H36v-2h-5v6h8v-2h9z"/>
+    <path fill="#ffe8ad" d="M26 34h10v1H26z"/>
+    <path fill="#fff4d5" d="M18 41h21V31h23v10h4v8h5v8H18z"/>
+    <path fill="#f45f3a" d="M37 29h27v3H37zM16 40h52v2H16z"/>
+    <path d="M41 34h5v4h-5zm7 0h5v4h-5zm7 0h5v4h-5zM15 49h55v1H15z"/>
+    <use xlink:href="#panel" x="21" y="44"/>
+    <use xlink:href="#panel" x="28" y="44"/>
+    <use xlink:href="#panel" x="35" y="44"/>
+    <use xlink:href="#panel" x="42" y="44"/>
+    <use xlink:href="#panel" x="49" y="44"/>
+    <use xlink:href="#panel" x="56" y="44"/>
+    <path d="M9 52h33v-1h17v-1h13v-1h10v3h-2v4h-3v3h-3v3h-4v3H17v-3h-3v-3h-3v-3H9z"/>
+    <path fill="#fd633d" d="M13 59h60v2h-3v3H17v-2h-4z"/>
+    <use xlink:href="#ring" x="24" y="54"/>
+    <use xlink:href="#ring" x="32" y="54"/>
+    <use xlink:href="#ring" x="40" y="54"/>
+    <path fill="#fff0bd" d="M59 54h14v1H59zm3 2h7v1h-7z"/>
+    <path fill="#fff1c8" d="M0 61h8v-2h5v2h6v2h7v1H14v-1H0zm63 4h4v-2h5v-2h4v-2h5v2h4v2h-6v1h-5v2H63z"/>
+    <path fill="#4cc6c7" d="M0 64h8v1h7v2h13v1H11v-1H0zm74 3h9v-2h7v4H74zM4 76h13v1H4zm38-6h14v1H42zm15 3h14v1H57zM25 79h22v1H25zm48 4h17v1H73z"/>
+    <path d="M12 71h9v1h10v1h18v2H26v-1H12zm29 6h16v-1h20v2H66v1H41zm-28 5h19v2H13zm34 3h10v1H47zm23 2h14v2H70z"/>
+    <path fill="#ffd05a" d="M32 67h32v1H32zm4 3h7v1h-7zm12 3h8v1h-8zm-8 3h6v1h-6zm13 5h5v1h-5z"/>
+    <use xlink:href="#spark" x="8" y="69"/>
+    <use xlink:href="#spark" x="34" y="85"/>
+    <use xlink:href="#spark" x="66" y="72"/>
+    <use xlink:href="#spark" x="81" y="78"/>
+    <use xlink:href="#spark" x="41" y="6"/>
+  </g>
+  <path d="M0 0h720v720H0z" fill="url(#paper)"/>
+</svg>

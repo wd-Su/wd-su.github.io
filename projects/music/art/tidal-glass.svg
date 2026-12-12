@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="720" viewBox="0 0 720 720">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="1.2 1.4 1.4 0 -1.5  1.2 1.4 1.4 0 -1.5  1.2 1.4 1.4 0 -1.5  0 0 0 0 1"/>
+    </filter>
+    <pattern id="paper" width="144" height="144" patternUnits="userSpaceOnUse">
+      <rect width="144" height="144" filter="url(#grain)" opacity="0.105"/>
+    </pattern>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#131640"/>
+      <stop offset=".55" stop-color="#34429a"/>
+      <stop offset="1" stop-color="#e394b0"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#fff1c7" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff4ca" stop-opacity=".7"/>
+    </linearGradient>
+    <pattern id="mist" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r=".9" fill="#f3b4bd"/>
+    </pattern>
+    <path id="star" fill="#fff8cd" d="M0-31Q1-2 18 0 1 2 0 31-1 2-18 0-1-2 0-31"/>
+    <path id="swell" d="M-20 0Q80 20 197-5T420 0T770-17"/>
+    <g id="seaweed" fill="#0c173a">
+      <path d="M0 0q-19-113-80-202 86 87 91 152Q4-166 26-261 27-90 18-81q42-82 102-96Q59-137 22-16q42-56 81-59Q53-38 43 0Z"/>
+    </g>
+  </defs>
+  <path fill="url(#night)" d="M0 0h720v410H0z"/>
+  <path fill="url(#mist)" opacity=".55" d="M0 160Q195 314 377 240T720 90v310H0z"/>
+  <circle cx="228" cy="192" r="150" fill="#accdeb" opacity=".075"/>
+  <path fill="#fff6cc" d="M261 80a117 117 0 1 0 75 154A98 98 0 0 1 261 80"/>
+  <g fill="#f7d8bc">
+    <circle cx="103" cy="84" r="3"/><circle cx="103" cy="300" r="2"/><circle cx="412" cy="86" r="2"/>
+    <circle cx="60" cy="224" r="2"/><circle cx="238" cy="38" r="2"/><circle cx="649" cy="160" r="3"/>
+    <circle cx="423" cy="189" r="3"/><circle cx="554" cy="85" r="3"/><circle cx="604" cy="119" r="2"/>
+    <circle cx="331" cy="119" r="2"/><circle cx="273" cy="163" r="2"/><circle cx="479" cy="218" r="2"/>
+  </g>
+  <use xlink:href="#star" transform="translate(67 143) scale(.69)"/>
+  <use xlink:href="#star" transform="translate(284 185) scale(.83)"/>
+  <use xlink:href="#star" transform="translate(395 136) scale(.47)"/>
+  <use xlink:href="#star" transform="translate(454 162)"/>
+  <use xlink:href="#star" transform="translate(621 76) scale(.46)"/>
+  <path fill="#c6e1ff" d="M454 164 620 16 454 160z"/>
+  <path fill="#6561a0" d="m0 321 43 4 107 38 50 3 27 14H0zm720-46-34-6-103 49-40 8-44 22-78 7-67 26h366z"/>
+  <path fill="#303a84" d="M0 340h37l23 12 92 12 16 14h120l35-3 47-10 58-1 71-24 65-3 78-14 78-36v94H0z"/>
+  <path fill="url(#beam)" d="m565 241-359-95v173l359-54z"/>
+  <path fill="#121d48" d="m533 355 17-96h29l18 96zm6-118 26-18 26 18v7h-52zm24-35h4v18h-4zm-19 39h42v27h-42zm-8 23h58v7h-58z"/>
+  <path fill="#e0e5ec" d="m551 271-13 78h27v-78z"/>
+  <path fill="#e55454" d="M547 293h31l3 16h-36z"/>
+  <path fill="#fff3b2" d="M550 244h12v18h-12zm16 0h12v18h-12z"/>
+  <path fill="#15234d" d="M448 358v-28h39v28zm-6-28 28-20 25 20zm-39 26v-17l13-11 13 11v17z"/>
+  <path fill="#fff0b8" d="M454 336h7v8h-7zm15 0h7v8h-7zm-59 6h7v7h-7z"/>
+  <path fill="#a4ced7" d="M0 380h720v340H0z"/>
+  <path fill="#4267b3" d="M0 382q270 27 720 0v338H0z"/>
+  <path fill="#f5e3c4" d="m157 383 142-1-32 5-75 1zm-19 11 157-2-45 5h-93zm42 11 108-4-11 7zm-54 9 126-1-57 6zm72 13 98-4-29 7zm-31 8 72-2-19 4zm-11 19 71-4 31 3-68 4zm66 11 82 2-50 4zm-28 11 49-1-6 4zm-30 19 57-5h29l-21 6zm38 17 81-1-25 4zm-31 14 63-2-38 5z"/>
+  <path fill="#131e4b" d="m720 317-44-2-50 26-60-3-75 10-77 4-23 17-52 9-27 10h140l107 47h161z"/>
+  <path fill="#25397a" d="m468 359-77 30 103 1 108-35-115 17zm252-16-92 22-130 39-15 17h237z"/>
+  <g stroke="#91c8df" stroke-width="3" fill="none">
+    <use xlink:href="#swell" y="435"/>
+    <use xlink:href="#swell" y="467"/>
+    <use xlink:href="#swell" y="510"/>
+  </g>
+  <path fill="#1c3676" d="M0 483Q128 463 246 510T493 499 720 455v265H0z"/>
+  <path fill="#78bfd1" d="M0 478q132-16 237 23c210 80 297-137 483-49v13c-163-82-248 136-483 44Q99 464 0 485Z"/>
+  <path fill="#121f51" d="M0 585c166-149 282 81 514-43q120-66 206-35v213H0z"/>
+  <path fill="none" stroke="#3f6bad" stroke-width="6" d="M0 597c166-149 282 81 514-43q120-66 206-35M0 632q105-58 196-25t236 4q186-69 288-57"/>
+  <path fill="#0c173a" d="M0 596q233 79 376 53 144-7 344-94v165H0z"/>
+  <use xlink:href="#seaweed" transform="translate(52 686) rotate(-3)"/>
+  <use xlink:href="#seaweed" transform="translate(125 695) rotate(15) scale(.48)"/>
+  <use xlink:href="#seaweed" transform="translate(699 648) rotate(-3) scale(-.66 .67)"/>
+  <use xlink:href="#star" transform="translate(500 482) scale(.5)"/>
+  <use xlink:href="#star" transform="translate(336 549) scale(.9)"/>
+  <use xlink:href="#star" transform="translate(185 451) scale(.5)"/>
+  <path d="M0 0h720v720H0z" fill="url(#paper)"/>
+</svg>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <title>声景选集 · 视频配乐库</title>
+  <link rel="icon" href="art/window-seat.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="tracks.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至内容</a>
+<header>
+  <div class="wrap top">
+    <a href="#browse" class="brand"><i class="record" aria-hidden="true"></i><span>声景选集<small>SOUND ATLAS</small></span></a>
+    <nav aria-label="主导航">
+      <a href="#browse">配乐索引</a>
+      <a href="#studio">对画试听</a>
+      <a href="#guide">曲源与授权</a>
+    </nav>
+    <a class="shelf" href="#saved"><span data-icon="bookmark"></span>收藏夹 <b id="savedCount">0</b></a>
+  </div>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+  <noscript>请启用 JavaScript 浏览配乐和试听。</noscript>
+  <section id="browse" aria-label="视频配乐库">
+    <section class="deck" id="deck" aria-label="站内样曲播放器">
+      <div class="sleeve">
+        <div class="album">
+          <div class="vinyl" aria-hidden="true"><i></i></div>
+          <img id="cover" alt="" src="art/window-seat.svg">
+        </div>
+      </div>
+      <div class="player">
+        <div class="kicker"><span><i></i> 站内试听 <b id="sequence"></b></span>
+          <div class="flex">
+            <button data-icon="left" id="prev" aria-label="上一首"></button>
+            <button data-icon="right" id="next" aria-label="下一首"></button>
+          </div>
+        </div>
+        <div class="now">
+          <h1 id="title"></h1>
+          <button class="save" aria-label="收藏当前曲目" id="heart" data-icon="bookmark"></button>
+        </div>
+        <p id="meta"></p>
+        <p id="advice"></p>
+        <div class="controls">
+          <button class="play" id="play" aria-label="播放"></button>
+          <div class="timeline">
+            <div id="wave" aria-hidden="true"></div>
+            <input type="range" id="seek" aria-label="播放进度" min="0" max="24" value="0" step="0.05">
+          </div>
+          <span class="clock"><span id="pos">0:00</span> / <span id="duration"></span></span>
+        </div>
+        <div class="actions">
+          <button id="repeat" aria-pressed="false"><span data-icon="loop"></span>循环</button>
+          <label class="volume"><span data-icon="volume"></span><input type="range" aria-label="试听音量" id="volume" min="0" max="100" value="70"></label>
+          <a id="download" download><span data-icon="download"></span>MP3</a>
+          <a class="toStudio" href="#studio" id="use"><span data-icon="video"></span>对画试听</a>
+        </div>
+      </div>
+      <div class="picks" id="picks" aria-label="切换站内试听曲"></div>
+    </section>
+    <section id="catalog" aria-label="检索曲目">
+      <div class="sectionTitle">
+        <div><h2 id="listName">配乐索引</h2> <span id="result" aria-live="polite"></span></div>
+        <label class="search"><span data-icon="search"></span><input id="q" type="search" placeholder="搜曲名、情绪、场景或乐器" aria-label="搜索曲库"></label>
+      </div>
+      <div class="pills" id="types" aria-label="配乐类型"></div>
+      <div class="filter">
+        <select id="mood" aria-label="情绪"><option value="">全部情绪</option></select>
+        <select id="scene" aria-label="场景"><option value="">全部场景</option></select>
+        <select id="origin" aria-label="来源和许可">
+          <option value="">来源与许可</option>
+          <option value="local">站内试听</option>
+          <option value="external">外部原曲</option>
+          <option>CC BY 4.0</option><option>CC0 1.0</option>
+        </select>
+        <select id="pace" aria-label="速度">
+          <option value="">全部速度</option><option value="slow">慢拍 · &lt; 90 BPM</option>
+          <option value="mid">中速 · 90–119 BPM</option><option value="fast">快拍 · ≥ 120 BPM</option>
+        </select>
+        <button id="reset"><span data-icon="reset"></span>清空筛选</button>
+        <span id="hint">点曲名看剪辑建议与署名，↗ 打开原曲</span>
+        <button id="export" hidden><span data-icon="download"></span>导出选曲单</button>
+      </div>
+      <p id="saveNote" hidden>收藏保存在当前浏览器。导出会包含本页所有匹配曲目的来源、署名和剪辑提示。</p>
+      <div id="rows"></div>
+    </section>
+  </section>
+  <section id="studio" hidden>
+    <h1>对画试听</h1>
+    <p class="intro">选一个视频，播放时切换配乐，听听哪一首能给对白留出空间。文件只在浏览器中读取，关闭页面即释放。</p>
+    <div class="bench">
+      <div class="monitor" id="monitor">
+        <video id="video" controls playsinline hidden></video>
+        <div id="drop"><span data-icon="video"></span><strong>将本地视频拖到这里</strong>
+          <label class="btn file">选择视频<input type="file" accept="video/*" id="videoInput"></label>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="lab">01 &nbsp; 选择配乐</p>
+        <select id="pickSong" aria-label="对画配乐"></select>
+        <label class="file textlink">或使用本地音乐<input type="file" accept="audio/*" id="musicInput"></label>
+        <div id="songNote"></div>
+        <p class="lab">02 &nbsp; 调整混音</p>
+        <label class="slider">视频原声<input type="range" id="voice" min="0" max="100" value="100"><output for="voice"></output></label>
+        <label class="slider">配乐音量<input type="range" id="bed" min="0" max="100" value="25"><output for="bed"></output></label>
+        <label class="enter">配乐从视频第 <input type="number" id="start" min="0" value="0" step="0.1" aria-label="入乐秒数"> 秒开始</label>
+        <label class="check"><input type="checkbox" id="cycle" checked> 循环配乐</label>
+        <div class="flex"><button class="btn" id="audition" disabled>一起播放</button>
+          <button class="btn light" id="cue">复制剪辑记录</button></div>
+      </div>
+    </div>
+    <div class="noteLine"><span id="filename">建议使用浏览器支持的 MP4 或 WebM 文件。</span><label class="file textlink" id="replace" hidden>更换视频<input type="file" accept="video/*" id="newVideo"></label></div>
+    <p class="minor">这里用于预览，音量百分比是播放器的线性音量。定稿时请在剪辑软件中复听、加淡出并导出视频。</p>
+  </section>
+  <section id="guide" hidden>
+    <h1>曲源与授权</h1>
+    <p class="intro">先选适合镜头的音乐，再按单曲页面的说明下载和署名。站外曲目只收录原页链接，情绪和场景由本站推荐。</p>
+    <div class="guideGrid">
+      <article>
+        <h2>从镜头出发</h2>
+        <p>点下面的场景，查看对应的配乐和剪辑建议。</p>
+        <button data-scene="口播">旁白与教程 <span>给人声留位置 →</span></button>
+        <button data-scene="旅行">旅行与日常 <span>顺着动作换镜 →</span></button>
+        <button data-scene="游戏">游戏与闯关 <span>找能接回起点的段落 →</span></button>
+        <button data-scene="片头">片头与落版 <span>先定标题出现的时刻 →</span></button>
+      </article>
+      <article>
+        <h2>到哪里继续找</h2>
+        <p>在本站展开曲目即可查看原曲和署名。想多听几首，可以从这些入口开始。</p>
+        <a href="https://freemusicarchive.org/" target="_blank" rel="noopener">Free Music Archive <span>人声歌曲与独立音乐 ↗</span></a>
+        <a href="https://opengameart.org/" target="_blank" rel="noopener">OpenGameArt <span>游戏循环与短音标 ↗</span></a>
+        <a href="https://incompetech.com/music/royalty-free/" target="_blank" rel="noopener">Incompetech <span>器乐、喜剧与转场 ↗</span></a>
+        <a href="https://www.scottbuckley.com.au/library/" target="_blank" rel="noopener">Scott Buckley <span>电影与氛围配乐 ↗</span></a>
+      </article>
+    </div>
+    <article class="notes">
+      <h2>发布前，留下授权记录</h2>
+      <p>保存曲名、作者、作品页面、下载日期和当时的许可截图。曲库按原页登记，整站曲目未必采用同一许可。速度或时长未公布时，索引留空。</p>
+      <p><b>站内样曲</b>　本站用 AI 辅助编写乐谱，以程序合成乐器，提供试听与试剪。下载文件本身不代表获得独占权或通用商用许可。</p>
+      <p><a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a>　可按条件使用及改编。保留原有署名和许可信息，附作品及许可链接，注明与画面同步、截短、循环、淡出等实际改动。<a href="https://www.scottbuckley.com.au/library/using-this-music/">Scott Buckley 要求</a>在 YouTube 视频简介中署名，只写在片尾不够。</p>
+      <p><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hans">CC0 1.0</a>　通常不要求署名，仍建议保存作者与原页。留意录音里其他权利人的内容。</p>
+      <p>另找素材时，<a href="https://creativecommons.org/legalmusicforvideos/">音乐与画面同步属于改编</a>。带 ND 的音乐需另行取得适用许可，商业项目要核对 NC 限制。发布前也要检查平台的音乐规则。</p>
+    </article>
+  </section>
+</main>
+<footer class="wrap"><a id="home" href="../../index.html">← 返回个人主页</a><span>声景选集 · 视频配乐库</span><a href="#guide">曲源与授权 ↗</a></footer>
+<div id="toast" role="status" hidden></div>
+<div id="mini" hidden><button aria-label="暂停" data-icon="pause"></button><a href="#deck"></a></div>
+</body>
+</html>

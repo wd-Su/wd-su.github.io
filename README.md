@@ -10,6 +10,7 @@
 | 改首页的字体、颜色、卡片布局与移动端样式 | [首页样式 assets/home.css](assets/home.css) |
 | 打开视频技法知识库「镜间手册」 | [projects/film/index.html](projects/film/index.html) |
 | 打开动画设计知识库「形色档案」 | [projects/animation/index.html](projects/animation/index.html) |
+| 打开视频配乐库「声景选集」 | [projects/music/index.html](projects/music/index.html) |
 | 找源码维护工具 | [tools/](tools/) |
 
 根目录里的 `.nojekyll` 是一个空文件。它告诉 GitHub Pages 直接发布这套静态网页；首次提交时把它一起带上。
@@ -23,7 +24,7 @@ Set-Location -LiteralPath 'E:\projects\github-home'
 py -3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-保持这个窗口开着，在浏览器打开[本机首页](http://127.0.0.1:8000/)。点两张项目卡，再试着从首页直接访问[视频知识库](http://127.0.0.1:8000/projects/film/)和[动画知识库](http://127.0.0.1:8000/projects/animation/)。改完文件，保存并刷新网页就能看见效果。
+保持这个窗口开着，在浏览器打开[本机首页](http://127.0.0.1:8000/)。点三张项目卡，再试着从首页直接访问[视频知识库](http://127.0.0.1:8000/projects/film/)和[动画知识库](http://127.0.0.1:8000/projects/animation/)，以及[视频配乐库](http://127.0.0.1:8000/projects/music/)。改完文件，保存并刷新网页就能看见效果。
 
 地址 `http://127.0.0.1:8000/projects/film/` 分成四段，每一段都和刚才的启动命令有关。
 
@@ -78,7 +79,7 @@ git commit -m "Publish personal project homepage"
 git log -1 --oneline
 ```
 
-`git add` 选择这次快照包含的文件，`git commit` 把快照保存在本机。首次提交的清单里应该能看到 `index.html`、`.nojekyll`、首页样式和两个项目文件夹的内容。最后一行显示一段提交编号，之后可以据此在 GitHub 上核对部署版本。[GitHub 官方本地仓库导入说明](https://docs.github.com/zh/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github?platform=windows)
+`git add` 选择这次快照包含的文件，`git commit` 把快照保存在本机。首次提交的清单里应该能看到 `index.html`、`.nojekyll`、首页样式和三个项目文件夹的内容。最后一行显示一段提交编号，之后可以据此在 GitHub 上核对部署版本。[GitHub 官方本地仓库导入说明](https://docs.github.com/zh/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github?platform=windows)
 
 ### 3.3 把本地快照推送到自己的仓库
 
@@ -112,7 +113,7 @@ Git for Windows 自带的 Git Credential Manager 通常会在第一次通过 HTT
 2. 找到 **Build and deployment**，在 **Source** 选 **Deploy from a branch**。
 3. 分支选 **main**，目录选 **/(root)**，点 **Save**。这是因为首页就在仓库根目录。
 4. 打开 **Actions**，查看最新的 Pages 部署记录，等待部署步骤显示绿色成功。GitHub 会为分支发布生成部署记录，这套网站使用平台提供的流程即可。
-5. 回到 **Settings → Pages**，点 **Visit site**。以示例账号为例，依次检查 `https://wd-su.github.io/`、`https://wd-su.github.io/projects/film/` 和 `https://wd-su.github.io/projects/animation/`。如果根页面能开而某个项目出现 404，核对链接的大小写和目标目录中的 `index.html`。
+5. 回到 **Settings → Pages**，点 **Visit site**。以示例账号为例，依次检查 `https://wd-su.github.io/`、`https://wd-su.github.io/projects/film/`、`https://wd-su.github.io/projects/animation/` 和 `https://wd-su.github.io/projects/music/`。如果根页面能开而某个项目出现 404，核对链接的大小写和目标目录中的 `index.html`。
 
 [GitHub 官方 Pages 发布源说明](https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
@@ -120,7 +121,7 @@ Git for Windows 自带的 Git Credential Manager 通常会在第一次通过 HTT
 
 ### 修改现有项目或首页
 
-从 `E:\projects\github-home` 打开要改的文件。改视频库时进入 `projects\film`，改动画库时进入 `projects\animation`，改首页时打开根目录的 `index.html`。在根目录启动本机预览，保存文件并刷新，确认链接、图片和视频都能打开。
+从 `E:\projects\github-home` 打开要改的文件。改视频库时进入 `projects\film`，改动画库时进入 `projects\animation`，改配乐库时看下方「维护声景选集」，改首页时打开根目录的 `index.html`。在根目录启动本机预览，保存文件并刷新，确认链接、图片和视频都能打开。
 
 ### 给视频库添加参考视频
 
@@ -133,6 +134,16 @@ Git for Windows 自带的 Git Credential Manager 通常会在第一次通过 HTT
 | 很长的录像、高清母版、个人收藏 | 原件留在仓库外的硬盘或私有网盘；要公开播放时可上传视频平台或对象存储 | 只登记适合公开的观看地址。盘符路径只在你自己的电脑上有效。 |
 
 片单只在点击片名时打开视频。同一条记录可以关联多项技法，在互动技法页也能查到。GitHub Pages 的已发布站点上限为 1 GB，月流量软限制为 100 GB，收大量长片时优先用链接。[GitHub Pages 官方用量说明](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+
+### 维护声景选集
+
+从[配乐索引](projects/music/index.html)选类型、情绪、场景、来源与速度。点曲名看乐器和剪辑点，点外链箭头去原站。CC BY 曲目有署名草稿，发布前补上实际改动并核对原页。
+
+[对画试听](projects/music/index.html#studio)可载入本机视频和配乐，试听入乐时间、音量和循环，复制剪辑记录。浏览器在本机读取文件。收藏保存在当前浏览器中，可在[收藏夹](projects/music/index.html#saved)里导出选曲单。
+
+网页由静态 HTML、[曲目数据](projects/music/tracks.js)、两个交互脚本、样式、封面插画和站内试听 MP3 组成。外部曲目只登记原页、许可和署名。音频母版、私有片源、生成模型与密钥请留在仓库外。
+
+如果在制作配乐的电脑上更新，先改同级 `ai音乐` 工作目录中 `library/demos.json` 与 `library/sources.json`，页面源码也在 `library`。在本仓库根目录执行 `python -X utf8 ..\ai音乐\library\build.py --site`，用 FFmpeg 从 MP3 提取波形并同步公开文件。同步会覆盖 `projects/music` 的同名网页文件，不会自动移除旧曲。只拿到本站仓库时可以独立修改 `tracks.js`，需要另行把改动带回制作目录，以免下次同步时丢失。
 
 ### 更新技法与独立单页
 
@@ -152,7 +163,7 @@ Git for Windows 自带的 Git Credential Manager 通常会在第一次通过 HTT
 
 只改已有动画时，保存脚本并刷新页面即可。要添加新技法，在分类数据与对应动画脚本中使用同一个编号，然后生成下面的独立单页。
 
-两个知识库都带有可以单独打开的静态 HTML。若改了知识库的源数据，希望对应的离线单页也同步更新，可在根目录运行相应工具。
+视频库和动画库都带有可以单独打开的静态 HTML。若改了知识库的源数据，希望对应的离线单页也同步更新，可在根目录运行相应工具。
 
 | 改了什么 | 如何同步离线单页 |
 | --- | --- |
@@ -176,12 +187,12 @@ Git for Windows 自带的 Git Credential Manager 通常会在第一次通过 HTT
 
 把省略号换成自己的内容。如果要改介绍的上下留白、字体或文字宽度，在 `assets/home.css` 给 `.profile` 添加样式。
 
-### 增加第三个项目
+### 增加下一个项目
 
 1. 在 `projects` 新建一个简短的小写英文目录，例如 `projects/sound-notes/`，把这个项目的 `index.html`、图片、样式及其他资源放进去，保留内部相对目录。
-2. 打开根首页，找到 `<div class="project-grid">`。从其中一个 `<article class="project-card">` 复制到对应的 `</article>`，粘贴到第二张卡片后、同一个 `project-grid` 里面。
+2. 打开根首页，找到 `<div class="project-grid">`。从其中一个 `<article class="project-card">` 复制到对应的 `</article>`，粘贴到最后一张卡片后、同一个 `project-grid` 里面。
 3. 在副本里，将 `a.project-link` 的 `href` 改成 `./projects/sound-notes/index.html`，将 `img.cover` 的 `src` 改成新封面。把 `category`、`h3`、`description`、`open-label` 里的文字依次换成新项目的类别、名称、介绍和入口文案。沿用 `project-card` 类即可继承布局。想单独换配色，可在新卡片上增加一个类，再到 `assets/home.css` 写它的样式。
-4. 从本机首页点第三张卡，检查项目的图片、声音和导航。站内链接用相对 URL 和正斜杠，例如 `./projects/sound-notes/index.html`。这样在本机双击首页和发布到网上时，入口均指向项目首页。[本机首页](http://127.0.0.1:8000/)
+4. 从本机首页点新卡片，检查项目的图片、声音和导航。站内链接用相对 URL 和正斜杠，例如 `./projects/sound-notes/index.html`。这样在本机双击首页和发布到网上时，入口均指向项目首页。[本机首页](http://127.0.0.1:8000/)
 
 ### 确认改动，并发布一个新版本
 
