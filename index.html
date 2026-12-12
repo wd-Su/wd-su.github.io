@@ -1,83 +1,35 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f7f5">
-    <meta name="description" content="查找 AI 创作样板，试用文档排版、插画、建模、分镜、界面和音乐参考。">
-    <title>个人主页 · 项目与知识库</title>
-    <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="./assets/home.css">
-  </head>
-  <body>
-    <div class="page">
-      <header class="masthead">
-        <h1>个人主页</h1>
-      </header>
-
-      <!-- 将来写个人介绍时，可以在页首和项目目录之间添加一个 section。 -->
-      <main>
-        <section aria-labelledby="projects-heading">
-          <h2 id="projects-heading">项目与知识库</h2>
-          <article class="overview">
-            <a href="./projects/studio/index.html">
-              <div class="spot">
-                <img class="print" src="./projects/studio/samples/art-screenprint.svg" alt="">
-                <img class="paper" src="./projects/studio/samples/word-threeline.png" alt="">
-                <img class="model" src="./projects/studio/samples/model-headland.png" alt="">
-              </div>
-              <div class="overview-text">
-                <p class="category">AI 创作参考库</p>
-                <h3>样板工坊</h3>
-                <p class="description">从三线表到灯塔插画，挑选可编辑的样板，组合成一份给 AI 的创作说明。也可以导入自己的 Word 参考。</p>
-                <span class="open-label">浏览全部样板</span>
-              </div>
-            </a>
-          </article>
-          <div class="project-grid">
-            <!-- 新项目：复制一个完整的 article，修改链接、封面和文案。 -->
-            <article class="project-card">
-              <a class="project-link" href="./projects/film/index.html">
-                <img class="cover" src="./projects/film/放映室/city.webp" alt="">
-                <div class="project-body">
-                  <p class="category">视频创作</p>
-                  <h3>镜间手册</h3>
-                  <p class="description">看同一组镜头怎样剪出不同感受，把镜头、声音和叙事手法编进自己的分镜。</p>
-                  <span class="open-label">进入视频技法库</span>
-                </div>
-              </a>
-            </article>
-
-            <article class="project-card">
-              <a class="project-link" href="./projects/animation/index.html">
-                <img class="cover" src="./projects/animation/馆藏资源/封面.webp" alt="">
-                <div class="project-body">
-                  <p class="category">视觉设计</p>
-                  <h3>形色档案</h3>
-                  <p class="description">翻看风格、配色、文字排版与页面结构的样本，挑出元素，试着搭配在一起。</p>
-                  <span class="open-label">进入视觉样本库</span>
-                </div>
-              </a>
-            </article>
-
-            <article class="project-card">
-              <a class="project-link" href="./projects/music/index.html">
-                <img class="cover" src="./projects/music/cover.svg" alt="">
-                <div class="project-body">
-                  <p class="category">声音与音乐</p>
-                  <h3>声景选集</h3>
-                  <p class="description">按情绪和场景找配乐，把自己的视频放进来试听，收藏合适的曲目和署名。</p>
-                  <span class="open-label">进入视频配乐库</span>
-                </div>
-              </a>
-            </article>
-          </div>
-        </section>
-      </main>
-      <footer>
-        视频库封面取自《Tears of Steel》，(CC) Blender Foundation | mango.blender.org。
-        <a href="./projects/film/index.html#sources/credits">素材与授权</a>
-      </footer>
-    </div>
-  </body>
-</html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="沿创作图谱找文稿、图表、视觉、镜头和声音参考。逐项演示，跨专题组合自己的素材选集。">
+<title>创作资产库 · 作品、方法与灵感</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./projects/atlas/atlas.css">
+<script defer src="./projects/atlas/data.js"></script><script defer src="./projects/atlas/core.js"></script><script defer src="./projects/atlas/home.js"></script>
+</head>
+<body data-mode="home">
+<header id="top"></header>
+<main class="at-wrap">
+ <section id="map">
+  <div class="at-heading"><div><div class="at-kicker" id="census">创作资产库</div>
+  <h1>创作图谱</h1><p>从一门技法出发，或按任务找到一组能搭配的参考。</p></div>
+  <div class="at-search"><label><span id="searchicon"></span><input id="query" type="search" placeholder="搜三线表、暖色、游戏 BGM…" aria-label="搜索全部专题和资产" autocomplete="off"></label><div class="at-results" hidden id="found"></div></div></div>
+  <div class="at-atlas"><div class="at-map">
+   <div class="at-mapbar"><div id="modes"><button data-mode="all" aria-pressed="true">按领域</button><button data-mode="task" aria-pressed="false">按任务</button></div><span id="mapTip">悬停看关联，点击进入专题</span><select aria-label="选择创作任务" id="mission" hidden></select></div>
+   <div id="network"></div>
+   <div id="keys" aria-live="polite"></div>
+  </div><aside id="spot"></aside></div>
+ </section>
+ <section id="topics">
+ <div class="at-row at-directory"><h2>专题馆</h2><div id="area" class="at-chips"></div></div>
+ <div id="gallery"></div></section>
+ <section class="at-legacy"><div><div class="at-kicker">更多工具</div><h2>从参考到交付</h2></div>
+ <div><a href="./projects/studio/index.html">样板工坊 ↗</a><p>对照源文件，组合并下载样板包。</p></div>
+ <div><a href="./projects/film/index.html">镜间手册 ↗</a><p>用同一组素材看两版剪辑。</p></div>
+ <div><a href="./projects/animation/index.html">形色档案 ↗</a><p>组合配色、版式、字体与结构。</p></div>
+ <div><a href="./projects/music/index.html">声景选集 ↗</a><p>选自己的视频，试听不同配乐。</p></div></section>
+ <p class="at-note">镜间手册封面取自《Tears of Steel》，(CC) Blender Foundation | mango.blender.org。<a href="./projects/film/index.html#sources/credits">查看素材与署名</a></p>
+ <noscript>请启用 JavaScript 访问交互图谱。也可直接访问上方专题工具。</noscript>
+</main>
+<footer id="bottom"></footer>
+</body></html>

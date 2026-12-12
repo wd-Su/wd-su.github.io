@@ -1,16 +1,19 @@
-# 创作样板、镜头、界面与配乐
+# 创作资产库
 
-[**打开网站 ↗**](https://wd-su.github.io/)　·　[浏览创作样板](https://wd-su.github.io/projects/studio/)　·　[看同片双剪](https://wd-su.github.io/projects/film/#theater/compare)　·　[试配色与排版](https://wd-su.github.io/projects/animation/#mix)　·　[用自己的视频试听](https://wd-su.github.io/projects/music/#studio)
+[**浏览创作图谱 ↗**](https://wd-su.github.io/)　·　[按任务找参考](https://wd-su.github.io/?route=route-2#map)　·　[全部专题演示](projects/atlas/README.md)　·　[给 AI 的公开索引](https://wd-su.github.io/projects/atlas/catalog.json)
 
-## [样板工坊](https://wd-su.github.io/projects/studio/)
+做一份研究简报、设计一座灯塔，或剪一支旅行短片。先选一个专题，动手调整参数，再把喜欢的参考加入选集，写明要借用的细节。不同专题可以放进同一份创作说明。
 
-想让 AI 理解你要的风格，可以直接给它看一个样板。这里有 **58 套可下载的创作样板**，也能检索下面三个工具中的界面样本、镜头技法和器乐配乐。
+| 从哪里开始 | 专题入口 |
+| --- | --- |
+| 文稿与信息 | [Word 试排](https://wd-su.github.io/projects/atlas/word/) · [Excel 试算](https://wd-su.github.io/projects/atlas/sheet/) · [PPT 放映](https://wd-su.github.io/projects/atlas/slides/) · [写作对读](https://wd-su.github.io/projects/atlas/writing/) · [数据图表](https://wd-su.github.io/projects/atlas/charts/) |
+| 视觉与空间 | [画风叠比](https://wd-su.github.io/projects/atlas/art/) · [立体模型](https://wd-su.github.io/projects/atlas/model/) · [品牌应用](https://wd-su.github.io/projects/atlas/brand/) · [布光模拟](https://wd-su.github.io/projects/atlas/photo/) |
+| 影像与交互 | [镜头技法](https://wd-su.github.io/projects/atlas/film/) · [界面设计](https://wd-su.github.io/projects/atlas/ui/) · [动效曲线](https://wd-su.github.io/projects/atlas/motion/) |
+| 声音与节奏 | [配乐剪点](https://wd-su.github.io/projects/atlas/music/) · [配音节奏](https://wd-su.github.io/projects/atlas/voice/) · [音效编排](https://wd-su.github.io/projects/atlas/sfx/) |
 
-- [查看 Word 样板](https://wd-su.github.io/projects/studio/#category/Word)，下载可编辑文档与排版说明。也可以[导入自己的 Word 与同名 Markdown](https://wd-su.github.io/projects/studio/#personal)，文件只在当前浏览器中读取。
-- [组合多份参考](https://wd-su.github.io/projects/studio/#mix)，指定主样板和要借用的特征。例如保留研究简报的三线表，换成操作手册的章节编号，把说明和选好的样板打成一个 ZIP 再交给 AI。
-- [查看样板分类与下载方法](projects/studio/README.md)，包括 Excel、PowerPoint、绘画、建模、图表、摄影、品牌、写作、动效、配音、配乐和音效。
+试试[研究报告路线](https://wd-su.github.io/?route=route-1#map)，从数据到成稿逐步挑选。也可以对比[同一座灯塔的八种画法](https://wd-su.github.io/projects/atlas/art/)与[五种三维造型](https://wd-su.github.io/projects/atlas/model/)，看看哪些特征能从纸面带进空间。
 
-可从[学术三线表](https://wd-su.github.io/projects/studio/#sample/word-threeline)、[丝网印刷灯塔](https://wd-su.github.io/projects/studio/#sample/art-screenprint)或[低多边形模型](https://wd-su.github.io/projects/studio/#sample/model-headland)开始。想让 AI 自己挑选，可以让它读取[公开索引 JSON](https://wd-su.github.io/projects/studio/catalog.json)里的分类、标签和提示词。
+[样板工坊](https://wd-su.github.io/projects/studio/)继续提供 58 套源文件与说明，支持[组合下载](https://wd-su.github.io/projects/studio/#mix)。新首页的「我的选集」用来跨专题整理参考，浏览器会记住选中的条目。
 
 ## 三个专题工具
 
@@ -48,7 +51,7 @@
 
 ## 本地浏览
 
-下载仓库并解压，用浏览器打开根目录的 `index.html`。四个工具都能直接运行，查看站外曲目和参考资料需要联网。
+下载仓库并解压，用浏览器打开根目录的 `index.html`。多数演示支持离线浏览。部分附件预览、WAV 混音导出需要通过 HTTP 打开，请在仓库目录运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 [本机站点](http://127.0.0.1:8000/)。
 
 想了解各项目的用法和文件结构，可阅读 [样板工坊](projects/studio/README.md) · [镜间手册](projects/film/README.md) · [形色档案](projects/animation/README.md) · [声景选集](projects/music/README.md)。
 

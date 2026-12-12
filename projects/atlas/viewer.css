@@ -1,0 +1,34 @@
+.aview-root{font:14px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#173a30;background:#f2f3ec;min-width:0;overflow:hidden;text-align:left}
+.aview-root *{box-sizing:border-box}
+.aview-bar,.aview-actions{display:flex;align-items:center;gap:12px;padding:13px 20px;background:#fffefa;border-bottom:1px solid #cdd3c9}
+.aview-format,.aview-level,.aview-size,.aview-dimensions{font:600 12px/1.4 Consolas,monospace;color:#617168;white-space:nowrap}
+.aview-format{color:#ad4227;letter-spacing:.08em}
+.aview-title{font-size:14px;line-height:1.5;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.aview-size,.aview-dimensions{margin-left:auto}
+.aview-actions{border-bottom:none;border-top:1px solid #cdd3c9;justify-content:center;flex-wrap:wrap}
+.aview-dimensions{margin-left:0;margin-right:auto}
+.aview-root .aview-button{font-size:13px;font-weight:600;padding:6px 13px;border:1px solid #aec0b3;border-radius:4px;background:#fffefa;color:#173b30;cursor:pointer}
+.aview-root .aview-button:disabled{opacity:.4;cursor:default}
+.aview-root .aview-button:not(:disabled):hover{background:#19392f;color:white}
+.aview-level{min-width:35px;text-align:center}
+.aview-root .aview-message{margin:0;line-height:1.85;text-align:center;color:#506057;padding:65px 24px;font-size:14px}
+.aview-root .aview-note{font-size:13px;color:#57675e;padding:12px 20px;margin:0;line-height:1.7}
+.aview-area{min-width:0;max-width:100%}
+.aview-frame{display:block;overflow:auto;height:clamp(300px,55vh,590px);background-color:#e1e7de;background-image:linear-gradient(45deg,#dbe1d8 25%,transparent 25%,transparent 75%,#dbe1d8 75%),linear-gradient(45deg,#dbe1d8 25%,transparent 25%,transparent 75%,#dbe1d8 75%);background-position:0 0,9px 9px;background-size:18px 18px}
+.aview-root .aview-frame .aview-image{display:block;max-width:none;max-height:none;object-fit:contain;object-position:center}
+.aview-root .aview-video{display:block;max-height:68vh;width:100%;background:#152a25}
+.aview-root .aview-audio{display:block;width:100%;background:#e5eae1;margin:0;padding:28px clamp(16px,7vw,90px);height:116px}
+.aview-pdf{display:block;width:100%;height:clamp(440px,72vh,880px);border:0}
+.aview-root .aview-paper,.aview-root .aview-plain{margin:0 auto;overflow:auto;max-height:min(64vh,700px);padding:18px clamp(16px,5vw,68px) 32px;line-height:1.8;background:#fffefa;border-top:1px solid #d4dacc;overflow-wrap:anywhere}
+.aview-root .aview-plain{white-space:pre-wrap;font:14px/1.72 Consolas,"Microsoft YaHei",monospace;tab-size:4}
+.aview-root .aview-para,.aview-root .aview-heading{margin:0 0 .6em;white-space:pre-wrap;overflow-wrap:anywhere}
+.aview-root .aview-para{font-size:15px;line-height:1.8;color:#243c35}
+.aview-root .aview-heading{font:700 19px/1.6 "Songti SC",SimSun,serif;margin-top:.52em}
+.aview-root .aview-pageno{display:block;color:#a43e25;font-size:13px;margin-bottom:6px}
+.aview-root .aview-slide,.aview-root .aview-sheet{margin:0;padding:10px 0 18px;border-bottom:1px solid #ccd3ca}
+.aview-scroll{width:100%;overflow:auto;max-height:370px}
+.aview-root .aview-cells{border-collapse:collapse;white-space:pre-wrap;font-size:13px;width:max-content;min-width:100%}
+.aview-root .aview-cells :is(th,td){max-width:250px;min-width:65px;overflow-wrap:anywhere;padding:5px 10px;border:1px solid #d2dcd0;text-align:left}
+.aview-root .aview-cells th{background:#e7ede5;min-width:28px;color:#466457;text-align:center}
+.aview-cells tr:first-child th{position:sticky;top:0}
+@media(max-width:520px){.aview-bar,.aview-actions{padding:10px;gap:7px}.aview-root .aview-button{padding:6px 9px}.aview-root .aview-note{padding:10px 15px}.aview-root .aview-plain{font-size:13px}.aview-title{font-size:13px}.aview-size,.aview-format,.aview-dimensions{font-size:11px}}
