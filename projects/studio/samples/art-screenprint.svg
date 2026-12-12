@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="960" viewBox="0 0 720 720">
+ <defs>
+  <pattern id="rake" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0v8" stroke="#ffcd72" stroke-width="3"/></pattern>
+  <path id="bird" d="M0 0q17-9 33 1Q39-16 67-17 44-12 35 11 22-1 0 0"/>
+  <path id="leaf" d="M0 0Q4-100 94-101Q86-16 0 0"/>
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/>
+   <feColorMatrix type="matrix" values="1.2 1.4 1.4 0 -1.5  1.2 1.4 1.4 0 -1.5  1.2 1.4 1.4 0 -1.5  0 0 0 0 1"/>
+  </filter>
+  <pattern id="paper" width="144" height="144" patternUnits="userSpaceOnUse">
+   <rect width="144" height="144" filter="url(#grain)" opacity="0.115"/>
+  </pattern>
+ </defs>
+ <path fill="#ffc373" d="M0 0h720v720H0z"/>
+ <circle cx="368" cy="290" r="248" fill="#f35634"/>
+ <path fill="#ffdf92" d="M0 131h332l-98 8H0zm0 32h254l-40 6H0zm417 105h303v8H482zm79 21h224v4H415z"/>
+ <path fill="#fff4d2" d="M0 346h229l-60 10H0zm0 20h84l-39 4H0z"/>
+ <path fill="#36796c" d="M0 391q82 4 170 68l98 29H0zm720-29-53 13-107 89-241 28h401z"/>
+ <path fill="#1d5b5d" d="M0 438q56-6 161 32l82 19H0zm720-52-79 60-206 42h285z"/>
+ <path fill="#419987" d="M0 487h720v233H0z"/>
+ <path fill="#ffdf92" d="M0 487h720v5H0zm0 23 268-6-28 9zm49 19h165l-19 6zm-49 14h138l-33 5zm10 23h201l-102 7zm11 26 206-2-74 5z"/>
+ <g fill="#14383b">
+  <use xlink:href="#bird" transform="translate(93 239) scale(1.23)"/>
+  <use xlink:href="#bird" transform="translate(169 195) scale(.7)"/>
+  <use xlink:href="#bird" transform="translate(236 257) scale(.51)"/>
+  <path d="M374 450 399 175h92l34 275zM381 174h124v16H381zm13-74 51-44 55 44v9H394zm11 5h80v62h-80zM442 31h6v42h-6z"/>
+ </g>
+ <path fill="#fff0c7" d="m405 190-30 241h145l-36-241zm8-81h63v51h-63z"/>
+ <path fill="#ffd17b" d="m446 190 11 244h65l-37-244z"/>
+ <path fill="#e4422b" d="M399 232h93l7 55H392zm-16 115h124l8 57H376z"/>
+ <path fill="#133b3d" d="M423 309h16v24h-16zm0-191h7v45h-7zm35 0h7v45h-7zM396 407v-24a19 19 0 0 1 38 0v24z"/>
+ <circle cx="444" cy="136" r="11" fill="#ef4c2f"/>
+ <path fill="none" stroke="#14383b" stroke-width="5" d="M380 181v-32h127v31m-115-31v26m103-26v26"/>
+ <path fill="#ffefc3" d="M270 449v-45l42-36 42 36v45z"/>
+ <path fill="#14383b" d="m254 410 58-51 59 51h-24l-35-33-35 33zm52 4h16v33h-16z"/>
+ <path fill="#164547" d="m74 553 84-46 51-3 66-64 85 3 38-43 147 11 25-12 150 2v319H120z"/>
+ <path fill="url(#rake)" d="m82 552 73-41 58-4 74-56 60-3 85-40 97 8-120 63-111-8-165 99z"/>
+ <path fill="#123338" d="m0 608 173-37 109-32 179 23 145-114 114 8v264H0z"/>
+ <g fill="#2b8270">
+  <use xlink:href="#leaf" transform="translate(31 692) rotate(-24)"/>
+  <use xlink:href="#leaf" transform="translate(105 684) rotate(12)"/>
+  <use xlink:href="#leaf" transform="translate(256 732) rotate(-44) scale(.85)"/>
+  <use xlink:href="#leaf" transform="translate(692 578) rotate(-59) scale(1.1)"/>
+  <use xlink:href="#leaf" transform="translate(648 616) rotate(-109) scale(.85)"/>
+  <use xlink:href="#leaf" transform="translate(541 679) rotate(-77) scale(.85)"/>
+ </g>
+ <path fill="#f25332" d="M60 631a15 15 0 1 0 30 0 15 15 0 1 0-30 0m290 0a14 14 0 1 0 28 0 14 14 0 1 0-28 0m209-73a22 22 0 1 0 44 0 22 22 0 1 0-44 0m48-43a13 13 0 1 0 26 0 13 13 0 1 0-26 0"/>
+<rect width="100%" height="100%" fill="url(#paper)"/>
+</svg>

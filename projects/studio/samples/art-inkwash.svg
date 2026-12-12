@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="960" viewBox="0 0 720 720">
+ <defs>
+ <filter id="ink" x="-20%" y="-20%" width="140%" height="140%">
+  <feTurbulence type="fractalNoise" baseFrequency=".028 .04" numOctaves="4" result="grain"/>
+  <feDisplacementMap in="SourceGraphic" in2="grain" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+ <linearGradient id="fog" x2="0" y2="1"><stop stop-color="#607476" stop-opacity=".7"/><stop offset="1" stop-color="#607476" stop-opacity="0"/></linearGradient>
+ <linearGradient id="rock" x2=".35" y2="1"><stop stop-color="#1a3234"/><stop offset="1" stop-color="#1a3234" stop-opacity=".05"/></linearGradient>
+ <path id="needles" d="M-20 -38l0 -5M-19.53 -37l9 -6M-19.06 -36l10 -7M-18.59 -35l2 -8M-18.12 -38l-7 -9M-17.65 -37l-11 -10M-17.18 -36l-5 -11M-16.71 -35l5 -12M-16.240000000000002 -38l11 -13M-15.77 -37l7 -14M-15.3 -36l-3 -15M-14.83 -35l-10 -16M-14.36 -38l-9 -17M-13.89 -37l1 -5M-13.42 -36l9 -6M-12.95 -35l10 -7M-12.48 -38l2 -8M-12.010000000000002 -37l-8 -9M-11.540000000000001 -36l-11 -10M-11.07 -35l-4 -11M-10.600000000000001 -38l6 -12M-10.13 -37l11 -13M-9.66 -36l6 -14M-9.190000000000001 -35l-4 -15M-8.72 -38l-11 -16M-8.25 -37l-8 -17M-7.780000000000001 -36l1 -5M-7.3100000000000005 -35l10 -6M-6.84 -38l10 -7M-6.370000000000001 -37l1 -8M-5.9 -36l-8 -9M-5.4300000000000015 -35l-11 -10M-4.960000000000001 -38l-4 -11M-4.49 -37l6 -12M-4.020000000000001 -36l11 -13M-3.5500000000000007 -35l6 -14M-3.080000000000002 -38l-4 -15M-2.6099999999999994 -37l-11 -16M-2.1400000000000006 -36l-8 -17M-1.6700000000000017 -35l2 -5M-1.2000000000000028 -38l10 -6M-0.7300000000000004 -37l9 -7M-0.26000000000000156 -36l1 -8M0.2099999999999973 -35l-9 -9M0.6799999999999997 -38l-10 -10M1.1499999999999986 -37l-3 -11M1.6199999999999974 -36l7 -12M2.09 -35l11 -13M2.5599999999999987 -38l5 -14M3.0299999999999976 -37l-5 -15M3.5 -36l-11 -16M3.969999999999999 -35l-7 -17M4.439999999999998 -38l2 -5M4.91 -37l10 -6M5.379999999999999 -36l9 -7M5.849999999999998 -35l0 -8M6.32 -38l-9 -9M6.789999999999999 -37l-10 -10M7.259999999999998 -36l-3 -11M7.729999999999997 -35l7 -12M8.2 -38l11 -13M8.669999999999998 -37l5 -14M9.139999999999997 -36l-5 -15M9.61 -35l-11 -16M10.079999999999998 -38l-7 -17M10.549999999999997 -37l3 -5M11.02 -36l10 -6M11.489999999999998 -35l9 -7M11.959999999999997 -38l-1 -8M12.43 -37l-9 -9M12.899999999999999 -36l-10 -10M13.369999999999997 -35l-2 -11M13.839999999999996 -38l8 -12M14.309999999999995 -37l11 -13M14.780000000000001 -36l4 -14M15.25 -35l-6 -15M15.719999999999999 -38l-11 -16M16.189999999999998 -37l-6 -17M16.659999999999997 -36l4 -5M17.129999999999995 -35l11 -6M17.599999999999994 -38l8 -7M18.07 -37l-1 -8M18.54 -36l-10 -9M19.009999999999998 -35l-10 -10" stroke="#202c27" stroke-width="1.8"/>
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/>
+   <feColorMatrix type="matrix" values="1.2 1.4 1.4 0 -1.5  1.2 1.4 1.4 0 -1.5  1.2 1.4 1.4 0 -1.5  0 0 0 0 1"/>
+  </filter>
+  <pattern id="paper" width="144" height="144" patternUnits="userSpaceOnUse">
+   <rect width="144" height="144" filter="url(#grain)" opacity="0.096"/>
+  </pattern>
+ </defs>
+ <path fill="#f3ecda" d="M0 0h720v720H0z"/>
+ <circle cx="236" cy="196" r="62" fill="#c64e31" filter="url(#ink)"/>
+ <g filter="url(#ink)">
+  <path fill="url(#fog)" opacity=".65" d="M-40 190 90 217 121 254 173 275 210 325 306 357 377 311 419 295 477 219 547 201 588 148 636 169 746 95v332H-40z"/>
+  <path fill="url(#fog)" d="M-30 249q121 26 194 96l72 9 32 43 60-8 108-58 72-12 52-57 61-19 100-61v304H-30z"/>
+  <path fill="url(#fog)" d="m760 237-109 33-75 72-72 33-68 37-41 3-76 66h441z"/>
+  <path fill="#354642" opacity=".76" d="m762 281-140 82-63 5-32 20-34-4-92 65-52 9-67 33 84-10 143-5 155 12 98-8z"/>
+  <path fill="url(#rock)" d="m748 371-119 4-89 39-25 30-67 26-43 19-110 21 101-8 54 21 124 6 174-14z"/>
+ </g>
+ <g fill="#233330">
+  <path d="m462 413 17-134h45l21 125-13-6-14-106-35 1-13 119zm-1-134 77-2-3 8-68 3zm13-41 27-24 29 22-4 6-49 2zm6-2 6 3-2 37h-4zm42 1 6 5-1 34h-6zm-25 79h6l-1 15h-6z"/>
+  <path fill="#ebe7d7" d="m464 409 19-116 35-1 15 109z"/>
+  <path fill="#7e8780" d="M505 292h14l15 109-19 3z"/>
+  <path d="M487 348h8v14h-9zm4-38h7v16h-8zm3 93v-15a7 7 0 0 1 14 0v15zm-21-127h53v3h-53z"/>
+  <path fill="#bf4827" d="M499 244h8v28h-8z"/>
+  <path d="M312 278q18-5 25 3 17-14 34-10-18 2-33 17-14-9-26-10zm53-16q8-3 17 2 8-10 20-7-12 1-20 12-9-7-17-7zm-77 37q14-6 25-2 9-8 18-5-13 3-18 9z"/>
+ </g>
+ <path stroke="#85928c" fill="none" stroke-width="2" d="M1 460h147m32 46h107m141 32h140m-401 13h89m12-84h41m-60 111h106m92 38h130m-82-33h125m-293 77h270m-85-14h119"/>
+ <path fill="#36433b" d="M222 533q40 6 83-4-21 21-74 11zm17-9 12-34 2 32zm13-29 22 28h-20z"/>
+ <path fill="#263632" filter="url(#ink)" d="M-28 350q92 92 176 249l127 92 110 55H-28z"/>
+ <path fill="none" stroke="#223232" stroke-width="9" d="M120 597q-27-74-34-148 62-53 100-40M91 538q84 21 148-26M81 468q-68-43-55-103M20 425l71-78"/>
+ <path d="M6 371q56-20 84-14m50 51 41 10m1 111 50-12" stroke="#223232" stroke-width="5" fill="none"/>
+ <use xlink:href="#needles" transform="translate(53 470) scale(2.4)"/>
+ <use xlink:href="#needles" transform="translate(153 488) scale(1.7)"/>
+ <use xlink:href="#needles" transform="translate(183 647) scale(2.5)"/>
+ <use xlink:href="#needles" transform="translate(99 435) scale(1.8)"/>
+ <use xlink:href="#needles" transform="translate(239 570) scale(1.3)"/>
+<rect width="100%" height="100%" fill="url(#paper)"/>
+</svg>

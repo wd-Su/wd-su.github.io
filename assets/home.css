@@ -90,3 +90,21 @@ footer {
   color: var(--muted);
 }
 footer a { color: var(--accent); text-underline-offset: .2em; }
+
+.overview { margin-bottom: clamp(1rem,2.5vw,1.65rem); border:1px solid var(--line);background:#fff; }
+.overview:hover,.overview:focus-within { border-color:var(--accent) }
+.overview a { display:grid;grid-template-columns:43% 57%;color:inherit;text-decoration:none }
+.overview-text { padding:clamp(1rem,2.4vw,1.7rem);align-self:center }
+.overview-text .description { margin-bottom:.8rem;max-width:32em }
+.spot { position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,#dce6d6,#a9c1b1);min-height:220px }
+.spot img { position:absolute;box-shadow:0 10px 24px -6px #10261c66 }
+.print { width:39%;left:8%;top:18%;transform:rotate(-10deg);padding:5px;background:#fff2db }
+.paper { width:34%;left:37%;top:11%;transform:rotate(4deg) }
+.model { width:30%;left:61%;top:32%;transform:rotate(13deg);padding:5px;background:#f7ebcc }
+@media(max-width:720px) {
+ .overview a {grid-template-columns:1fr}
+ .spot {min-height:0;aspect-ratio:2.16}
+ .print {width:32%;left:13%;top:13%}
+ .paper {width:28%;left:37%;top:8%}
+ .model {width:26%;left:57%;top:27%}
+}

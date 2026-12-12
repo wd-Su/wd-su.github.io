@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="960" viewBox="0 0 720 720">
+ <defs>
+ <clipPath id="rim"><circle cx="360" cy="360" r="262"/></clipPath>
+ <path id="floret" d="M360 74q-42-30-4-45l4 20 6-19q36 18-6 44m-13-4q-22 12-26-18 24 1 26 18m26 0q0-16 24-18-5 29-24 18"/>
+ <path id="surf" d="M-30 0a30 30 0 0 1 60 0m-53 0a23 23 0 0 1 46 0m-39 0a16 16 0 0 1 32 0m-24 0a8 8 0 0 1 16 0" fill="#eff5ec"/>
+ <path id="cloud" d="M0 0q-24-15 0-22 10-24 38-12 24-36 45-19 22 21-8 30-13 3-13-8m18 8Q92-39 121-20L171 0H0q-5-17 19-10h77" fill="#eff5ec" stroke-width="4"/>
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/>
+   <feColorMatrix type="matrix" values="1.2 1.4 1.4 0 -1.5  1.2 1.4 1.4 0 -1.5  1.2 1.4 1.4 0 -1.5  0 0 0 0 1"/>
+  </filter>
+  <pattern id="paper" width="144" height="144" patternUnits="userSpaceOnUse">
+   <rect width="144" height="144" filter="url(#grain)" opacity="0.035"/>
+  </pattern>
+ </defs>
+ <path fill="#173b7a" d="M0 0h720v720H0z"/>
+ <circle cx="360" cy="360" r="349" fill="#eff5ec"/>
+ <g stroke="#163c83" stroke-width="5" fill="none"><circle cx="360" cy="360" r="338"/><circle cx="360" cy="360" r="276"/><circle cx="360" cy="360" r="264" stroke-width="9"/></g>
+ <g fill="#184d9a"><use xlink:href="#floret" transform="rotate(0 360 360)"/><use xlink:href="#floret" transform="rotate(15 360 360)"/><use xlink:href="#floret" transform="rotate(30 360 360)"/><use xlink:href="#floret" transform="rotate(45 360 360)"/><use xlink:href="#floret" transform="rotate(60 360 360)"/><use xlink:href="#floret" transform="rotate(75 360 360)"/><use xlink:href="#floret" transform="rotate(90 360 360)"/><use xlink:href="#floret" transform="rotate(105 360 360)"/><use xlink:href="#floret" transform="rotate(120 360 360)"/><use xlink:href="#floret" transform="rotate(135 360 360)"/><use xlink:href="#floret" transform="rotate(150 360 360)"/><use xlink:href="#floret" transform="rotate(165 360 360)"/><use xlink:href="#floret" transform="rotate(180 360 360)"/><use xlink:href="#floret" transform="rotate(195 360 360)"/><use xlink:href="#floret" transform="rotate(210 360 360)"/><use xlink:href="#floret" transform="rotate(225 360 360)"/><use xlink:href="#floret" transform="rotate(240 360 360)"/><use xlink:href="#floret" transform="rotate(255 360 360)"/><use xlink:href="#floret" transform="rotate(270 360 360)"/><use xlink:href="#floret" transform="rotate(285 360 360)"/><use xlink:href="#floret" transform="rotate(300 360 360)"/><use xlink:href="#floret" transform="rotate(315 360 360)"/><use xlink:href="#floret" transform="rotate(330 360 360)"/><use xlink:href="#floret" transform="rotate(345 360 360)"/></g>
+ <g clip-path="url(#rim)" stroke="#163c83" stroke-width="4" fill="#eff5ec" stroke-linejoin="round">
+  <circle cx="431" cy="249" r="88" fill="#aacddc" stroke="none"/>
+  <use xlink:href="#cloud" x="117" y="269"/>
+  <use xlink:href="#cloud" x="402" y="206"/>
+  <path d="M0 304 84 325 123 304 157 355 185 339 232 377 276 356 331 389 400 367 489 335 507 363 540 296 641 391v82H0z" fill="#7fabca"/>
+  <path d="m88 338 62 58 31-12 57 24 45-18 48 36 94-27 79-16 101-58v109H83z" fill="#205ca2"/>
+  <path d="m286 407 41-174h67l42 174zm29-174v-13h93v13zm9-47 37-38 38 38v35h-75z"/>
+  <path fill="#163c83" d="M307 187q47-12 54-40 20 34 54 40zm15 33h80v9h-80zm-6 53h88l5 18H311zm-14 55h117l4 17H298zm46 82v-32a13 13 0 0 1 26 0v32z"/>
+  <path d="M344 184v39m33-39v39m-43 21h53m-64 16h74m-78 40h85m-86 16h91m-99 38h104"/>
+  <circle cx="360" cy="203" r="7" fill="#205ca2"/>
+  <path d="M155 456q44-44 98-41 70-37 175-7 74-11 144 55z" fill="#184d9a"/>
+  <g stroke-width="3.5"><use xlink:href="#surf" x="60" y="462"/><use xlink:href="#surf" x="120" y="462"/><use xlink:href="#surf" x="180" y="462"/><use xlink:href="#surf" x="240" y="462"/><use xlink:href="#surf" x="300" y="462"/><use xlink:href="#surf" x="360" y="462"/><use xlink:href="#surf" x="420" y="462"/><use xlink:href="#surf" x="480" y="462"/><use xlink:href="#surf" x="540" y="462"/><use xlink:href="#surf" x="600" y="462"/>
+<use xlink:href="#surf" x="90" y="494"/><use xlink:href="#surf" x="150" y="494"/><use xlink:href="#surf" x="210" y="494"/><use xlink:href="#surf" x="270" y="494"/><use xlink:href="#surf" x="330" y="494"/><use xlink:href="#surf" x="390" y="494"/><use xlink:href="#surf" x="450" y="494"/><use xlink:href="#surf" x="510" y="494"/><use xlink:href="#surf" x="570" y="494"/><use xlink:href="#surf" x="630" y="494"/>
+<use xlink:href="#surf" x="60" y="526"/><use xlink:href="#surf" x="120" y="526"/><use xlink:href="#surf" x="180" y="526"/><use xlink:href="#surf" x="240" y="526"/><use xlink:href="#surf" x="300" y="526"/><use xlink:href="#surf" x="360" y="526"/><use xlink:href="#surf" x="420" y="526"/><use xlink:href="#surf" x="480" y="526"/><use xlink:href="#surf" x="540" y="526"/><use xlink:href="#surf" x="600" y="526"/>
+<use xlink:href="#surf" x="90" y="558"/><use xlink:href="#surf" x="150" y="558"/><use xlink:href="#surf" x="210" y="558"/><use xlink:href="#surf" x="270" y="558"/><use xlink:href="#surf" x="330" y="558"/><use xlink:href="#surf" x="390" y="558"/><use xlink:href="#surf" x="450" y="558"/><use xlink:href="#surf" x="510" y="558"/><use xlink:href="#surf" x="570" y="558"/><use xlink:href="#surf" x="630" y="558"/>
+<use xlink:href="#surf" x="60" y="590"/><use xlink:href="#surf" x="120" y="590"/><use xlink:href="#surf" x="180" y="590"/><use xlink:href="#surf" x="240" y="590"/><use xlink:href="#surf" x="300" y="590"/><use xlink:href="#surf" x="360" y="590"/><use xlink:href="#surf" x="420" y="590"/><use xlink:href="#surf" x="480" y="590"/><use xlink:href="#surf" x="540" y="590"/><use xlink:href="#surf" x="600" y="590"/>
+<use xlink:href="#surf" x="90" y="622"/><use xlink:href="#surf" x="150" y="622"/><use xlink:href="#surf" x="210" y="622"/><use xlink:href="#surf" x="270" y="622"/><use xlink:href="#surf" x="330" y="622"/><use xlink:href="#surf" x="390" y="622"/><use xlink:href="#surf" x="450" y="622"/><use xlink:href="#surf" x="510" y="622"/><use xlink:href="#surf" x="570" y="622"/><use xlink:href="#surf" x="630" y="622"/></g>
+  <path d="M94 580q-16-141 127-151 34-6 49-58m-92 64q-50-54-44-97" fill="none" stroke-width="10"/>
+  <path fill="#205ca2" d="M130 350q-60 14-55-33 13-34 57-31 42 5 38 48-16 19-40 16zm115 37q-36 13-48-16-8-24 33-35 12-28 49-19 31 8 27 35-8 27-61 35z"/>
+  <path d="M440 257q19 0 29 12 14-27 40-21-31 15-39 31-9-12-30-22zm69 26q11 2 18 10 6-12 26-13l-26 19z" fill="#163c83"/>
+ </g>
+<rect width="100%" height="100%" fill="url(#paper)"/>
+</svg>
