@@ -29,6 +29,7 @@ window.createAtlasGraph=()=>{
  let connections=false,shown=false,view={x:0,y:0,z:1},W=1,H=1,portrait=false,selected=tree.get('art')||tree.get(root);
  const expanded=new Set(),pins=new Map(),pages=new Map(),layout=new Map();
  const rad={root:37,group:37,topic:27,section:34,item:33};
+ const gap=14,maxDistance=2*Math.max(...Object.values(rad))+gap;
  const levels={root:'全部',group:'领域',topic:'专题',section:'细类',item:'资料'};
  let links=[],moving=0,gesture=null,pinch=null,hoverId='',hasThumbs=false;
  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi)),deg=Math.PI/180;
@@ -69,20 +70,48 @@ window.createAtlasGraph=()=>{
   const a=angle+spread*(k-.5);
   return [x+Math.cos(a)*r,y+Math.sin(a)*r];
  }
- function separate(list,hold){
-  for(let i=0;i<list.length;i++)for(let j=0;j<i;j++){
-   const p=list[i],q=list[j],d=p.r+q.r+14;
-   let x=p.x-q.x,y=p.y-q.y;
+ // 只固定指针或方向键正在移动的节点。之前拖过的位置是布局偏好，仍要参与碰撞。
+ function separate(list,hold,preferPins=false){
+  let overlap=0;
+  // 节点多时按横坐标筛掉远处的节点，下一轮再按推开后的位置排序。
+  const sweep=list.length>64;
+  if(sweep)list.sort((a,b)=>a.x-b.x);
+  for(let i=0;i<list.length;i++)for(let j=i-1;j>=0;j--){
+   const p=list[i],q=list[j],x=p.x-q.x;
+   if(sweep&&x>=maxDistance)break;
+   const d=p.r+q.r+gap,y=p.y-q.y;
    if(Math.abs(x)>=d||Math.abs(y)>=d)continue;
-   if(!x&&!y)x=.02;
-   const len=Math.hypot(x,y);
-   if(len>=d)continue;
-   const shift=(d-len)/len;
-   const fixedA=p===hold||pins.has(p.id),fixedB=q===hold||pins.has(q.id);
-   if(fixedA&&fixedB)continue;
-   const a=fixedA?0:fixedB?1:.5;
-   p.x+=x*shift*a;p.y+=y*shift*a;q.x-=x*shift*(1-a);q.y-=y*shift*(1-a);
+   const len=Math.hypot(x,y),depth=d-len;
+   if(depth<=0)continue;
+   overlap=Math.max(overlap,depth);
+   const dx=len?x/len*depth:depth,dy=len?y/len*depth:0;
+   let a=p===hold?0:q===hold?1:.5;
+   if(preferPins&&pins.has(p.id)!==pins.has(q.id))a=pins.has(p.id)?0:1;
+   p.x+=dx*a;p.y+=dy*a;q.x-=dx*(1-a);q.y-=dy*(1-a);
   }
+  return overlap;
+ }
+ function settle(list,hold){
+  // 连锁碰撞时把位移逐个传下去，空旷时一次检查即可退出。
+  for(let i=0;i<96;i++){
+   const depth=separate(list,hold);
+   if(depth<.01||i>=47&&depth<.5)break;
+  }
+  for(const p of list)if(pins.has(p.id))pins.set(p.id,[p.x,p.y]);
+ }
+ function moveNode(p,x,y){
+  const list=[...layout.values()],dx=x-p.x,dy=y-p.y;
+  const children=list.filter(child=>child.n.parent===p.id&&!pins.has(child.id));
+  // 快速划过时按短步推进，避免两次指针事件之间直接穿过邻居。
+  const steps=clamp(Math.ceil(Math.hypot(dx,dy)/24),1,32);
+  for(let i=1;i<=steps;i++){
+   for(const child of children){
+    child.x+=dx/steps*.32;child.y+=dy/steps*.32;
+   }
+   p.x+=dx/steps;p.y+=dy/steps;
+   if(i<steps)separate(list,p);
+  }
+  settle(list,p);pins.set(p.id,[p.x,p.y]);paint();
  }
  function arrange(){
   const last=new Map(layout);layout.clear();
@@ -103,13 +132,14 @@ window.createAtlasGraph=()=>{
   }
   visit(root,0,1);
   const list=[...layout.values()];
-  // 有碰撞才放松布局。拖动后以用户指定的位置为准，静止时不运行物理循环。
-  for(let iter=0;iter<42;iter++){
-   for(const p of list)if(!pins.has(p.id)&&iter<31){
+  // 重建布局时先尽量保留手动位置，再消除剩余碰撞。
+  for(let iter=0;iter<31;iter++){
+   for(const p of list)if(!pins.has(p.id)){
     p.x+=(p.ax-p.x)*.11;p.y+=(p.ay-p.y)*.11;
    }
-   separate(list);
+   if(!separate(list,null,true))break;
   }
+  settle(list);
   for(const p of list){
    const prior=last.get(p.id)||last.get(p.n.parent)||p;
    p.ox=prior.x;p.oy=prior.y;
@@ -204,9 +234,13 @@ window.createAtlasGraph=()=>{
    p.el.classList.toggle('g-mute',Boolean(hoverId)&&!trail.has(p.id)&&!neighbors.has(p.id));
   }
  }
- function stop(){
+ function stop(hold){
+  const interrupted=Boolean(moving);
   cancelAnimationFrame(moving);moving=0;
-  for(const p of layout.values())if(p.cx!==undefined){p.x=p.ox=p.cx;p.y=p.oy=p.cy}
+  for(const p of layout.values())if(p.cx!==undefined){p.x=p.cx;p.y=p.cy}
+  // 子节点从父节点处展开。缩放或按下鼠标中断动画时，不能停在重合的中间帧。
+  if(interrupted){settle([...layout.values()],hold);paint()}
+  for(const p of layout.values()){p.ox=p.x;p.oy=p.y}
  }
  function travel(dest,now=false){
   const start=performance.now(),from=view;
@@ -332,10 +366,10 @@ window.createAtlasGraph=()=>{
  }
  svg.addEventListener('pointerdown',e=>{
   if(e.button!==0)return;
-  stop();const start=screen(e);down.set(e.pointerId,start);
+  const p=layout.get(e.target.closest('[data-node]')?.dataset.node);
+  stop(p);const start=screen(e);down.set(e.pointerId,start);
   svg.setPointerCapture(e.pointerId);
   if(down.size>1){pinch=pinchData();gesture=null;return}
-  const p=layout.get(e.target.closest('[data-node]')?.dataset.node);
   gesture={start,p,px:p?.x||0,py:p?.y||0,view,drag:false};
  });
  svg.addEventListener('pointermove',e=>{
@@ -351,14 +385,7 @@ window.createAtlasGraph=()=>{
   gesture.drag=true;svg.classList.add('g-drag');
   const p=gesture.p;
   if(!p){applyView({...view,x:gesture.view.x+dx,y:gesture.view.y+dy});return}
-  const x=gesture.px+dx/view.z,y=gesture.py+dy/view.z;
-  for(const child of layout.values())if(child.n.parent===p.id&&!pins.has(child.id)){
-   child.x+=(x-p.x)*.32;child.y+=(y-p.y)*.32;
-  }
-  p.x=x;p.y=y;pins.set(p.id,[x,y]);
-  const list=[...layout.values()];
-  for(let i=0;i<4;i++)separate(list,p);
-  paint();
+  moveNode(p,gesture.px+dx/view.z,gesture.py+dy/view.z);
  });
  function finish(e){
   if(!down.has(e.pointerId))return;
@@ -385,8 +412,8 @@ window.createAtlasGraph=()=>{
   if([' ','Enter'].includes(e.key)){
    e.preventDefault();choose(p.n);layout.get(p.id)?.el.focus({preventScroll:true});
   }else if(e.key.startsWith('Arrow')){
-   e.preventDefault();stop();const step=(e.shiftKey?28:10)/view.z;
-   p.x+=step*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));p.y+=step*((e.key==='ArrowDown')-(e.key==='ArrowUp'));pins.set(p.id,[p.x,p.y]);paint();
+   e.preventDefault();stop(p);const step=(e.shiftKey?28:10)/view.z;
+   moveNode(p,p.x+step*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),p.y+step*((e.key==='ArrowDown')-(e.key==='ArrowUp')));
   }
  });
  qs('#relations').onclick=e=>{
