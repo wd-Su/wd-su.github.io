@@ -7,7 +7,7 @@
 | 从哪里开始 | 专题入口 |
 | --- | --- |
 | 文稿与信息 | [Word 试排](https://wd-su.github.io/projects/atlas/word/) · [Excel 试算](https://wd-su.github.io/projects/atlas/sheet/) · [PPT 放映](https://wd-su.github.io/projects/atlas/slides/) · [写作对读](https://wd-su.github.io/projects/atlas/writing/) · [数据图表](https://wd-su.github.io/projects/atlas/charts/) |
-| 视觉与空间 | [画风叠比](https://wd-su.github.io/projects/atlas/art/) · [立体模型](https://wd-su.github.io/projects/atlas/model/) · [品牌应用](https://wd-su.github.io/projects/atlas/brand/) · [布光模拟](https://wd-su.github.io/projects/atlas/photo/) |
+| 视觉与空间 | [画风叠比](https://wd-su.github.io/projects/atlas/art/) · [立体模型](https://wd-su.github.io/projects/atlas/model/) · [角色图鉴](https://wd-su.github.io/projects/atlas/model/?section=model-8) · [品牌应用](https://wd-su.github.io/projects/atlas/brand/) · [布光模拟](https://wd-su.github.io/projects/atlas/photo/) |
 | 影像与交互 | [镜头技法](https://wd-su.github.io/projects/atlas/film/) · [界面设计](https://wd-su.github.io/projects/atlas/ui/) · [动效曲线](https://wd-su.github.io/projects/atlas/motion/) |
 | 声音与节奏 | [配乐剪点](https://wd-su.github.io/projects/atlas/music/) · [配音节奏](https://wd-su.github.io/projects/atlas/voice/) · [音效编排](https://wd-su.github.io/projects/atlas/sfx/) |
 

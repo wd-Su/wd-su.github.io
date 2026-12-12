@@ -1,0 +1,69 @@
+.pc{--a:#155f55;--b:#a34328;--light:#f6f6ef;font-size:14px}
+.pc-top,.pc-tools,.pc-legend,.pc-title,.pc-meta,.pc-links,.pc-picker{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pc-top,.pc-meta{justify-content:space-between}
+.pc-top{margin-bottom:12px}
+.pc-legend strong{font:700 20px var(--serif)}
+.pc-legend span,.pc-title span,.pc-picker span,.pc-meta span{font-size:12px;color:var(--muted)}
+.pc-legend span{border-left:1px solid var(--line);padding-left:10px}
+.pc-tools>button,.pc-segment{border:1px solid var(--line);border-radius:5px;min-height:36px}
+.pc-tools>button,.pc-segment button{padding:6px 13px;font-size:13px}
+.pc-segment{display:inline-flex;align-items:stretch;background:var(--light);padding:2px}
+.pc-segment button{padding-block:4px;border-radius:3px}
+.pc-tools button:hover,.pc-picker button:hover{background:#e5ece4}
+.pc .pc-segment button[aria-pressed=true]{color:#fff;background:var(--a)}
+.pc .pc-segment [data-side=B][aria-pressed=true]{background:var(--b)}
+.pc-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pc-panel{--side:var(--a);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.pc-panel[data-panel=B]{--side:var(--b)}
+.pc-title{padding:9px 14px}
+.pc-title b,.pc-strip [data-pos]:not([data-pos=""])::before{color:white;background:var(--side);font:600 14px/23px "Segoe UI",sans-serif;width:23px;text-align:center;border-radius:4px}
+.pc-title h3{font-size:16px;font-weight:650}
+.pc-title span{margin-left:auto}
+.pc-frame{aspect-ratio:3/2;display:flex;justify-content:center;background:#e9ece6 radial-gradient(#bdc8c2 .75px,transparent .95px) 0 0/12px 12px}
+.pc-window{position:relative;overflow:hidden;width:100%}
+.pc-window img{position:absolute;top:0;left:0;width:100%;height:auto;max-width:none}
+.pc[data-view=face] .pc-frame{aspect-ratio:1}
+.pc[data-view=face] .pc-window img{width:150%;left:-50%}
+.pc[data-view=body] .pc-frame{aspect-ratio:1.2}
+.pc[data-view=body] .pc-window{width:41.6667%}
+.pc[data-view=body] .pc-window img{width:300%}
+.pc-info{padding:12px 15px 14px;display:flex;flex-direction:column;flex:1;gap:7px}
+.pc-meta{gap:0 8px}
+.pc-meta strong{font-size:15px}
+.pc-info p{color:#364c46;line-height:1.7}
+.pc-links{margin-top:auto;gap:6px 18px;padding-top:3px}
+.pc-links a{color:var(--side);font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+.pc-links a:hover{ text-decoration-color:currentColor}
+.pc-picker{gap:8px 12px;margin:18px 0 10px}
+.pc-strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.pc-strip button{position:relative;border:1px solid var(--line);border-radius:5px;overflow:hidden;padding:2px}
+.pc-strip img{display:block;width:100%;aspect-ratio:1.27;height:auto;object-fit:cover;object-position:right center;border-radius:3px}
+.pc-strip span{font-size:13px;display:block;padding:4px 0;line-height:1.4}
+.pc-strip button:hover{background:#ecf0e8}
+.pc-strip [data-pos=A]{--side:var(--a)}
+.pc-strip [data-pos=B]{--side:var(--b)}
+.pc-strip [data-pos]:not([data-pos=""]){box-shadow:0 0 0 1px var(--side);border-color:var(--side);color:var(--side);font-weight:600}
+.pc-strip [data-pos]:not([data-pos=""])::before{content:attr(data-pos);position:absolute;left:5px;top:5px}
+@media(max-width:820px){
+ .pc-strip{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .pc-views{gap:8px}
+ .pc-meta{flex-direction:column;align-items:flex-start}
+ .pc-title span{width:100%;margin:0}
+}
+@media(max-width:560px){
+ #bench:has(.pc){padding:10px}
+ .pc-title,.pc-info{padding:8px}
+ .pc-title{gap:3px 6px}
+ .pc-title h3,.pc-meta strong{font-size:13px}
+ .pc-info p{font-size:12px}
+ .pc-legend strong{font-size:17px}
+ .pc-tools{gap:6px}
+ .pc-tools>button,.pc-segment button{font-size:12px;padding-inline:7px}
+ .pc-strip{gap:5px}
+ .pc-strip span{font-size:11px}
+ .pc-strip [data-pos]:not([data-pos=""])::before{top:2px;left:2px;font-size:11px;width:17px;line-height:17px}
+ .pc-links{align-items:flex-start;flex-direction:column;gap:10px}
+ .pc-links a{font-size:12px}
+ .pc[data-view=body] .pc-frame{aspect-ratio:.65}
+ .pc[data-view=body] .pc-window{width:76.9231%}
+}

@@ -36,7 +36,7 @@
   if(own(t))return [{name:t.file.name,file:t.file}];
   const assets=(t.assets||[]).map(f=>({name:f.name,url:asset(f)}));
   const originals=new Set([...(t.files||[]),t.preview].filter(f=>f&&!/\.md$/i.test(f)));
-  for(const f of originals)assets.push({name:f.split('/').pop(),url:src(f)});
+  for(const f of originals)assets.push({name:f.split('/').pop(),url:src(f),render:!!t.portrait&&f===t.preview});
   if(plate(t))assets.push({name:'案例预览.webp',plate:plate(t)});
   return assets;
  }
@@ -202,6 +202,7 @@
    if(!own(t))lines.push('作品页　'+publicURL(t));
    if(t.summary)lines.push('作品描述　'+t.summary);
    if(t.link)lines.push('参考来源　'+t.link);
+   if(t.portrait)lines.push('模型使用条款　'+t.alternate);
    const attached=files(t);
    if(t.scope==='custom'&&!t.summary&&!t.link&&!attached.length&&t.prompt)lines.push('参考原文，仅供观察风格\n'+t.prompt);
    attached.forEach((f,j)=>{
@@ -222,8 +223,9 @@
   $('#reset').hidden=!(ready||$('#task').value);
   $('#copy').disabled=$('#md').disabled=$('#zip').disabled=!ready||packing;
   $('#zip').hidden=!attached.length||location.protocol==='file:'&&attached.some(f=>f.url);
-  $('#zip').textContent=packing?'正在打包…':attached.every(f=>f.plate)?'打包预览图与说明':'打包原件与说明';
+  $('#zip').textContent=packing?'正在打包…':attached.every(f=>f.plate||f.render)?'打包预览图与说明':attached.some(f=>f.render)?'打包参考文件与说明':'打包原件与说明';
   $('#privacy').textContent=list.some(own)?'文件只留在当前页面。复制说明后请另附原件，或直接打包。分享前请检查姓名、批注等私人信息。':
+    list.some(t=>t.portrait)?'角色图鉴只附渲染图，模型下载和使用条件请查看说明中的官方链接。':
     '说明和压缩包均在浏览器内生成。互动案例附预览图，外部曲目保留来源链接。';
  }
  async function pack(){

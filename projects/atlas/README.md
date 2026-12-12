@@ -25,6 +25,7 @@
 | | [数据图解室](https://wd-su.github.io/projects/atlas/charts/) | 改图表数据，观察比例并导出 SVG 或 JSON |
 | 视觉与空间 | [画风对照馆](https://wd-su.github.io/projects/atlas/art/) | 拖动分割线、放大笔触、取色、保存对照图 |
 | | [立体标本室](https://wd-su.github.io/projects/atlas/model/) | 旋转灯塔，在材质、白模与网格间切换 |
+| | [角色图鉴](https://wd-su.github.io/projects/atlas/model/?section=model-8) | 并排看九款角色的全身比例和面部细节，复制对照链接。选集收录渲染图，模型原件和使用条款请看各自的来源页 |
 | | [识别系统室](https://wd-su.github.io/projects/atlas/brand/) | 在三种应用场景中检查标志与配色 |
 | | [布光暗房](https://wd-su.github.io/projects/atlas/photo/) | 移动光源，比较近似光照与布光图 |
 | 影像与交互 | [镜间手册](https://wd-su.github.io/projects/atlas/film/) | 对照同一组素材的两种剪法 |
