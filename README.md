@@ -42,7 +42,7 @@
     </td>
     <td valign="top">
       <p><a href="https://wd-su.github.io/projects/music/"><strong>声景选集</strong></a> · 视频配乐</p>
-      <p>按情绪和场景找音乐。用自己的视频试听 5 首站内样曲，另有 16 首外部作品的原页和署名。</p>
+      <p>按情绪和场景找音乐。用自己的视频试听 5 首站内样曲，另有 18 首外部作品的原页与使用说明。</p>
     </td>
   </tr>
 </table>

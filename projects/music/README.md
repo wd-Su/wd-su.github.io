@@ -2,7 +2,7 @@
 
 [配乐索引](https://wd-su.github.io/projects/music/) · [对画试听](https://wd-su.github.io/projects/music/#studio) · [曲源与授权](https://wd-su.github.io/projects/music/#guide) · [返回总览](../../README.md)
 
-给旁白选一段轻柔的伴奏，或给快剪找一首鼓点清晰的音乐。索引收录 5 首站内样曲和 16 首外部作品，按纯音乐、歌曲、游戏 BGM、氛围音乐、影视配乐和片头转场分类。
+给旁白选一段轻柔的伴奏，或给快剪找一首鼓点清晰的音乐。索引收录 5 首站内样曲和 18 首外部作品，按纯音乐、歌曲、游戏 BGM、氛围音乐、影视配乐和片头转场分类。
 
 ## 选一首试试
 
@@ -13,6 +13,15 @@
 | 海边空镜、延时 | [潮汐玻璃](https://wd-su.github.io/projects/music/audio/tidal-glass.mp3) | 60 BPM · 36 秒 | 第 18 秒拉开全景 |
 | 倒计时、悬疑 | [末班车](https://wd-su.github.io/projects/music/audio/last-train.mp3) | 96 BPM · 30 秒 | 第 10 秒跟低鼓切入人物 |
 | 标题、片头 | [杏色开场](https://wd-su.github.io/projects/music/audio/apricot.mp3) | 120 BPM · 6 秒 | 第 4 秒落标题，留两秒尾音 |
+
+## 给预告片找一段有气势的音乐
+
+在[影视配乐](https://wd-su.github.io/projects/music/#film)中选择「气势」，可以找到两首参考。分类表示建议的剪辑用途。
+
+- [Slow Motion](https://wd-su.github.io/projects/music/#track/slow-motion) 由 Jonah Marais 与 Ryan Lewis 演绎。适合用人声和慢镜头突出人物动作。[Apple Music 原曲](https://music.apple.com/us/song/1775706905)
+- [Time Corridor](https://wd-su.github.io/projects/music/#track/time-corridor) 收录于 Silent Rift Music 的《Eternal Signals》。适合从狭窄空间切到远景。[Amazon Music 原曲](https://music.amazon.co.uk/tracks/B0GTNBZ633)
+
+这两首标为「另需授权」，只提供来源链接。若要把录音用于视频，请另行确认授权。
 
 ## 用自己的视频试听
 

@@ -62,8 +62,8 @@
     const path=t.origin==='ui'?'animation':'film',hash=t.origin==='ui'?'item':'card';
     el.innerHTML=`<iframe class="at-exhibit" src="${root}projects/${path}/index.html#${hash}/${t.id}" title="${esc(t.name)}互动演示"></iframe>`;
    }else{
-    const art=preview(t)||cover(n);
-    el.innerHTML=`<div class="at-text ${art?'with-art':''}">${art?`<img src="${esc(art)}" alt="">`:''}<div><div class="at-kicker">${esc(label(t.node))}</div><h2>${esc(t.name)}</h2><p>${esc(t.summary)}</p><p>${esc(t.prompt)}</p>${t.link?`<a class="at-btn at-dark" href="${esc(link(t))}" target="_blank" rel="noreferrer">访问来源 ↗</a>`:''}${t.credit?`<details><summary>查看署名</summary><p>${esc(t.credit)}</p></details>`:''}</div></div>`;
+    const art=preview(t)||(t.scope==='link'?'':cover(n));
+    el.innerHTML=`<div class="at-text ${art?'with-art':''}">${art?`<img src="${esc(art)}" alt="">`:''}<div><div class="at-kicker">${esc(label(t.node))}</div><h2>${esc(t.name)}</h2><p>${esc(t.summary)}</p><p>${esc(t.prompt)}</p>${t.link?`<a class="at-btn at-dark" href="${esc(link(t))}" target="_blank" rel="noreferrer">${esc(t.platform||'访问来源')} ↗</a>${t.alternate?` <a class="at-btn" href="${esc(t.alternate)}" target="_blank" rel="noreferrer">${esc(t.alternateLabel)} ↗</a>`:''}`:''}${t.credit?`<details><summary>${t.platform?'查看来源':'查看署名'}</summary><p>${esc(t.credit)}</p></details>`:''}</div></div>`;
    }
   }
   mount(t.scope==='custom'&&t.assets?.length?0:-1);

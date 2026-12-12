@@ -64,7 +64,7 @@
   audio.volume=.7;
   let current, playerVisible=true, page="browse", requested;
   if (demos[0].wav) {
-    $("home").href="../../github-home/index.html";
+    $("home").href="../../../github-home/index.html";
   }
   function drawProgress(){
     $("pos").textContent=time(audio.currentTime);
@@ -147,26 +147,29 @@
     if (mood && !t.moods.includes(mood) || scene && !t.scenes.includes(scene)) return false;
     if (origin && origin!==(t.art?"local":"external") && origin!==t.license) return false;
     if (pace && (!t.bpm || pace!==(t.bpm<90?"slow":t.bpm<120?"mid":"fast"))) return false;
-    const text=[t.id,t.title,t.artist,t.type,t.style,...t.moods,...t.scenes,...t.instruments,t.tip,t.license,t.bpm||"",t.key||"",t.loop?"可循环":"",t.art?"站内试听":"外部原曲"].join(" ").toLowerCase();
+    const text=[t.id,t.title,t.artist,t.type,t.style,...t.moods,...t.scenes,...t.instruments,...(t.keywords||[]),t.tip,t.license,t.bpm||"",t.key||"",t.loop?"可循环":"",t.art?"站内试听":"外部原曲"].join(" ").toLowerCase();
     return $("q").value.trim().toLowerCase().split(/\s+/).every(word=>text.includes(word));
   }
   function credits(t){
     return t.credit+(t.license==="CC BY 4.0"?"\n改动：与画面同步。":"");
   }
   function details(t) {
-    const info=t.art
+    const restricted=t.license==="另需授权";
+    const info=restricted
+      ? `<p>${safeLink(t.url,esc(t.platform))}　${safeLink(t.alternate,esc(t.alternateLabel))}</p>`
+      : t.art
       ? `<p>${esc(t.key)} · ${esc(t.meter)} 拍 · ${t.loop?"可整段循环":"留尾音收束"}　建议剪辑点 ${t.cuts.join(" / ")} 秒</p>`
       : `<p>${safeLink(t.url,"打开原页")}　${safeLink(t.licenseUrl,esc(t.license))}</p>`;
     const actions=t.art
       ? `<a href="${esc(t.url)}" download="${esc(t.title)}.mp3">${icon("download")} MP3</a>
           ${t.wav?`<a href="${esc(t.wav)}" download>${icon("download")} WAV</a>`:""}
           <a href="#studio" data-use="${t.id}">${icon("video")} 对画试听</a>`
-      : `<button data-copy="${t.id}">${icon("copy")}复制署名</button>`;
+      : `<button data-copy="${t.id}">${icon("copy")}${restricted?"复制来源":"复制署名"}</button>`;
     return `<div class="detail" id="detail-${t.id}" hidden>
-      <div><strong>${esc(t.style)} · ${esc(t.instruments.join(" / "))}</strong>
+      <div><strong>${esc([t.style,t.instruments.join(" / ")].filter(Boolean).join(" · "))}</strong>
       <p>${esc(t.tip)}</p>${info}</div>
       <div><p class="credit">${esc(credits(t))}</p>
-      <small>${t.artist==="Scott Buckley"?"YouTube 请在视频简介中署名，并注明实际改动。":t.art?"供试听与试剪，详见曲源与授权。":t.license==="CC BY 4.0"?"发布时请补充实际剪辑改动，按原页要求署名。":"建议保留作品原页与下载日期。"}</small>
+      <small>${restricted?"仅供选曲参考。试听、收藏或署名不授予视频配乐使用权。":t.artist==="Scott Buckley"?"YouTube 请在视频简介中署名，并注明实际改动。":t.art?"供试听与试剪，详见曲源与授权。":t.license==="CC BY 4.0"?"发布时请补充实际剪辑改动，按原页要求署名。":"建议保留作品原页与下载日期。"}</small>
       <div class="actions">${actions}</div></div></div>`;
   }
   function row(t) {
@@ -254,7 +257,16 @@
     });
     if(page==="studio") window.studio.enter(typeof requested==="string"?requested:undefined);
     if(prev!==page) reset(); else render();
-    if(requested?.scene){$("scene").value=requested.scene;render();$("catalog").scrollIntoView();}
+    const focus=hash.startsWith("track/")&&tracks.get(hash.slice(6));
+    if(hash==="film"||focus){
+      kind=focus?focus.type:"影视配乐";
+      $("q").value="";filters.forEach(id=>$(id).value="");render();
+      if(focus){
+        const btn=document.querySelector('[data-open="'+focus.id+'"]');
+        btn.click();btn.closest("article").scrollIntoView({block:"center"});
+      }else $("catalog").scrollIntoView({block:"start"});
+    }
+    else if(requested?.scene){$("scene").value=requested.scene;render();$("catalog").scrollIntoView();}
     else if(hash!=="deck") window.scrollTo(0,0);
     requested=undefined;
     playback();
