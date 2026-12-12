@@ -15,6 +15,26 @@
   let saved=new Set(), picks=[], uses=new Map(), page='', group='', tag='', limit=12, recent="", busy=false;
   const isPersonal=t=>t.scope==='private';
   const image=t=>t.preview||window.PLATES?.[t.id]||'';
+  // 缩略图较大，先展示样板、搜索框和导入工具。加载结束后只补上缺图的卡片。
+  const platesReady=new Promise(resolve=>{
+    if(window.PLATES)return resolve(true);
+    const script=document.createElement('script');
+    script.src='thumbs.js';script.fetchPriority='low';
+    script.onload=()=>{
+      for(const el of document.querySelectorAll('[data-plate]')){
+        const src=window.PLATES?.[el.dataset.plate];
+        if(!src)continue;
+        const img=new Image();img.alt='';img.src=src;el.replaceWith(img);
+      }
+      resolve(!!window.PLATES);
+    };
+    script.onerror=()=>{
+      for(const el of document.querySelectorAll('[data-plate]'))el.textContent='预览暂缺，点开查看说明';
+      resolve(false);
+    };
+    document.head.append(script);
+  });
+  const placeholder=t=>t.scope==='archive'?'<span data-plate="'+t.id+'">预览加载中…</span>':'<span class="wordmark">W</span>';
   const txt=s=>s.toLowerCase().replace(/\s+/g,'');
   const url=f=>f.split('/').map(encodeURIComponent).join('/');
   const key="aiworkshop.favorites.1";
@@ -79,7 +99,7 @@
   function card(t){
     return `<article class="card">
       <button class="visual" data-open="${t.id}" data-kind="${t.category}" aria-label="查看${attr(t.name)}">
-        ${image(t)?`<img src="${attr(image(t))}" loading="lazy" alt="">`:`<span class="wordmark">W</span>`}
+        ${image(t)?`<img src="${attr(image(t))}" loading="lazy" alt="">`:placeholder(t)}
       </button>${saveButton(t)}
       <div class="body">
        <div class="meta"><span>${safe(t.category)}</span><small>${isPersonal(t)?'仅限本地':t.scope==='archive'?'互动示例':t.files.map(f=>f.split('.').pop().toUpperCase()).filter(k=>k!=='MD').slice(0,2).join(' + ')}</small></div>
@@ -127,7 +147,7 @@
     const t=db.get(id);if(!t)return;
     recent=id;
     const sound=t.files.find(f=>/\.(wav|mp3)$/i.test(f));
-    const fig=image(t)?`<img src="${attr(image(t))}" alt="${attr(t.name)}预览">`:`<span class="wordmark">W</span>`;
+    const fig=image(t)?`<img src="${attr(image(t))}" alt="${attr(t.name)}预览">`:placeholder(t);
     $("inside").innerHTML=`<div class="preview">${fig}${sound?`<audio preload="metadata" controls src="${attr(url(sound))}"></audio>`:""}</div>
      <div class="details"><div class="meta">${safe(t.category)}　/　${isPersonal(t)?"本机参考":safe(id)}</div>
      <h2 id="detailTitle">${safe(t.name)}</h2><p>${safe(t.summary)}</p><div class="tokens">${expandTag(t)}</div>
@@ -138,14 +158,18 @@
     syncButtons();$("detail").showModal();$("detail").scrollTop=0;
   }
   function close(){if($("detail").open)$("detail").close();}
-  $("detail").onclose=()=>{$("inside").innerHTML="";$("toast").hidden=true;};
+  $("detail").onclose=()=>{
+    if($("detail").open)return;
+    $("inside").innerHTML="";$("toast").hidden=true;
+    if(location.hash==='#sample/'+recent)history.replaceState(null,'','#browse');
+  };
   $("detail").onclick=e=>{if(e.target===$("detail"))close();};
   $("close").onclick=close;
   function makeMix(){
     $("chosen").innerHTML=picks.length?picks.map((id,i)=>{
       const t=db.get(id);
       return `<article class="pick">
-       ${image(t)?`<img src="${attr(image(t))}" alt="">`:''}
+       ${image(t)?`<img src="${attr(image(t))}" alt="">`:t.scope==='archive'?placeholder(t):''}
        <div><strong>${i===0?'主样板':'参考 '+(i+1)}　${safe(t.name)}</strong>
        <div class="row"><button data-open="${id}">查看</button>${i?`<button data-first="${id}">设为主样板</button>`:''}
        <button data-remove="${id}">移除</button></div></div>
@@ -190,6 +214,7 @@
     if(isPersonal(t))throw Error();
     const file=(name,data)=>({name:t.id+'/'+name,data});
     if(t.scope==='archive'){
+      if(!await platesReady||!image(t))throw Error();
       const bytes=unbase64(image(t).split(',')[1]);
       return [file(t.id+'.webp',bytes),file(t.id+'.md','# '+t.name+'\n\n'+t.summary+'\n\n'+single(t)+'\n')];
     }
@@ -288,7 +313,9 @@
     if(page==='mix')makeMix();else if(page==='personal')personal();else switchCategory(state==='category'&&categories.includes(category)?category:"");
     syncButtons();
     if(state==='category')$("finder").scrollIntoView();else window.scrollTo(0,0);
-    if(state==='sample'&&db.has(part)&&!isPersonal(db.get(part)))detail(part);
+    if(state==='sample'&&db.has(part)&&!isPersonal(db.get(part))){
+      detail(part);
+    }
   }
   window.addEventListener('hashchange',route);
   window.addEventListener('DOMContentLoaded',route);
