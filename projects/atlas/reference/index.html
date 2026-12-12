@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>风格参考 · 创作资产库</title>
+<meta name="description" content="挑一份完整作品，或用自己的文件作为参考。把任务、选定的风格要求和原件整理在一起，交给 AI。">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../atlas.css?v=3">
+<link rel="stylesheet" href="reference.css">
+<script defer src="../data.js"></script>
+<script defer src="../core.js?v=3"></script>
+<script defer src="../../studio/bundle.js"></script>
+<script defer src="docx.js"></script>
+<script defer src="reference.js"></script>
+</head>
+<body data-mode="reference">
+<header id="top"></header>
+<main class="at-wrap">
+ <div class="at-heading">
+  <div><div class="at-kicker">创作资产库　 /　 参考作品</div><h1>风格参考</h1>
+  <p>挑一份喜欢的作品，让 AI 把握整体风格。只为这次特别在意的细节加上要求。</p></div>
+  <button id="reset" class="text" hidden>清空本次选择</button>
+ </div>
+ <noscript>请启用 JavaScript 以选择作品、读取文件和生成说明。</noscript>
+ <p id="error" role="alert" hidden></p>
+ <div id="layout">
+  <section class="source">
+   <div class="bar"><h2 id="leftTitle">选择参考作品</h2><div class="at-line" id="change" hidden>
+    <button id="swap" class="text">换一份</button><button class="text" id="add">＋ 补充参考</button>
+   </div></div>
+   <div id="picked"></div>
+   <div id="picker">
+    <label id="drop" for="chooseFile"><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M12 16V3M6 9l6-6 6 6M3 15v6h18v-6"/></svg>
+     <span><strong>选择或拖入自己的文件</strong><small>仅在本页使用，不上传。Word 文档可自动识别风格。</small></span>
+     <input type="file" id="chooseFile" aria-label="选择自己的参考文件" multiple></label>
+    <div class="tools">
+     <input id="query" type="search" placeholder="搜作品、用途、标签…" aria-label="搜索参考作品">
+     <select id="section" aria-label="筛选专题"><option value="">全部专题</option></select>
+    </div>
+    <div class="bar"><div id="tabs"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="tray" aria-pressed="false">我的选集</button><button data-filter="saved" hidden>旧收藏</button></div>
+    <button id="cancel" class="text" hidden>取消</button><small id="count"></small></div>
+    <div id="results"></div>
+    <button class="text" id="more" hidden>查看更多 ↓</button>
+   </div>
+  </section>
+  <section class="task">
+   <h2><label for="task">这次想做什么？</label></h2>
+   <textarea rows="3" maxlength="8000" id="task" placeholder="比如，用这次的测量数据写一份实验报告，整体风格和参考报告相近。"></textarea>
+   <div id="tagArea">
+    <div class="bar"><h3>特别要求 <small>可选</small></h3><div class="at-line"><button class="text" id="newTag">＋ 新建标签</button><button id="manage" class="text" hidden>管理标签</button></div></div>
+    <p id="tagHint"></p>
+    <input type="search" id="tagSearch" aria-label="搜索风格标签" placeholder="搜索标签名称或要求…" hidden>
+    <div id="tags"></div><button id="moreTags" class="text" hidden>更多标签 ↓</button>
+    <div id="rules"></div>
+   </div>
+   <div class="delivery">
+    <details id="preview"><summary>查看给 AI 的说明</summary><pre id="brief"></pre></details>
+    <div class="at-line" id="actions">
+     <button class="at-btn at-dark" id="copy">复制给 AI</button>
+     <button class="at-btn" id="zip" hidden>打包原件与说明</button>
+     <button class="text" id="md">下载说明</button>
+    </div>
+    <p id="privacy">说明和压缩包在当前浏览器内生成，不会自动发送给 AI。</p>
+   </div>
+  </section>
+ </div>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+ <form id="newForm">
+  <h2 id="editorTitle">新建风格标签</h2>
+  <label>标签名<input name="name" required maxlength="32" autocomplete="off" placeholder="例如，蓝色表头"></label>
+  <label>具体要求 <small>可选</small><textarea name="rule" maxlength="400" rows="3" placeholder="表头用深蓝底白字，其他单元格不填色。"></textarea></label>
+  <p>自定义标签保存在当前浏览器中。其他任务也可以选用。</p><p role="alert" id="dialogError"></p>
+  <div class="at-line"><button type="button" id="back">取消</button><button type="submit" class="at-btn at-dark">保存并选用</button></div>
+ </form>
+</dialog>
+<dialog id="custom" aria-labelledby="customTitle">
+ <div class="bar"><h2 id="customTitle">我的标签</h2><button class="text" id="closeTags">关闭</button></div>
+ <div id="customList"></div>
+</dialog>
+<footer id="bottom"></footer>
+</body></html>

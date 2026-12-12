@@ -2,78 +2,17 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>样板工坊 · AI 创作参考库</title>
-<meta name="description" content="从可编辑的 Word、Excel、PPT 到插画、模型、动效和配乐，查看样板、挑选参数，组合成能交给 AI 的创作说明。">
-<meta name="theme-color" content="#f8f7f2">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
-<script defer src="catalog.js"></script><script defer src="bundle.js"></script><script defer src="app.js?v=2"></script><script defer src="import.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前往风格参考 · 创作资产库</title>
+<link rel="canonical" href="https://wd-su.github.io/projects/atlas/reference/">
+<script>
+ const next=new URL('../atlas/reference/index.html',location.href);
+ const [page,value]=(location.hash.slice(1)).split('/');
+ if(page==='sample'&&/^[a-z0-9-]{1,90}$/.test(value||''))next.searchParams.set('id',value);
+ if(page==='saved')next.searchParams.set('filter','saved');
+ if(page==='category'&&value)try{next.searchParams.set('topic',decodeURIComponent(value))}catch{}
+ location.replace(next.href);
+</script>
 </head>
-<body>
-<a class="skip" href="#main">跳至正文</a>
-<header>
- <div class="wrap mast">
-  <a class="brand" href="#browse"><i aria-hidden="true"></i><b>样板工坊<small>STYLE WORKSHOP</small></b></a>
-  <nav aria-label="网站栏目"><a href="#browse">样板索引</a><a href="#mix">组合参考 <b id="basketCount">0</b></a><a href="#personal">我的参考</a></nav>
-  <a class="saved" href="#saved"><span data-icon="mark"></span>收藏夹 <b id="saveCount">0</b></a>
- </div>
-</header>
-<main class="wrap" id="main">
- <noscript>请启用 JavaScript 查看样板和组合提示词。</noscript>
- <section id="browse">
-  <div class="hero" id="hero">
-    <div class="words">
-     <div class="eyebrow">AI 创作参考库</div>
-     <h1>挑一份样板，<br>说清你想要的风格。</h1>
-     <p>下载源文件和说明，或把多份参考合成一段提示词交给 AI。</p>
-     <div class="row"><a class="btn" href="#category/Word">看 Word 样板 <span data-icon="arrow"></span></a><button class="flat" data-random>换个灵感 <span data-icon="shuffle"></span></button></div>
-    </div>
-    <div class="spread" id="spread" aria-label="推荐样板"></div>
-  </div>
-  <section id="finder">
-    <div class="titlebar">
-      <div class="row"><h2 id="findTitle">样板索引</h2><span id="count" role="status"></span></div>
-      <label class="search"><span data-icon="search"></span><input type="search" id="keyword" placeholder="搜索三线表、低多边形、旁白…" aria-label="搜索名称、标签、说明和提示词"></label>
-    </div>
-    <div class="cats" id="cats" aria-label="选择类别"></div>
-    <div class="toolrow"><div id="tags"></div><button id="clear" class="flat">重置筛选</button></div>
-    <div id="cards" class="cards"></div>
-    <div id="pager"></div>
-  </section>
- </section>
- <section id="mix" class="subpage" hidden>
-   <p class="eyebrow">组合参考</p><h1>写给 AI 的创作说明</h1>
-   <p>加入最多六份样板。把主样板排在最前，给其他样板指定借用的部分。姓名、数字和事实以这次提供的材料为准。</p>
-   <div class="desk">
-    <div><label class="field">这次想做什么？<textarea id="brief" rows="3" maxlength="4000" placeholder="例如：用附件中的数据做一份两页的图书馆研究简报，适合黑白打印。"></textarea></label>
-    <div class="row between"><h2>已选样板</h2><a href="#browse">继续挑选 ↗</a></div>
-    <div id="chosen"></div></div>
-    <aside><h2>参考说明</h2><p class="sub">可直接修改。改变样板或要求后，系统会重新生成文字。</p><textarea id="result" rows="15" aria-label="合并后的参考说明"></textarea>
-    <div class="row"><button id="package" class="btn" hidden>下载组合包 ZIP</button><button id="copyMix" class="btn">复制说明</button><button id="saveMix" class="btn outline">导出 Markdown</button></div><p class="sub" id="zipNote" hidden>组合包里有当前说明和所选样板。界面与镜头附带预览图和案例链接。</p><p class="sub" id="privateWarning" hidden>导出的说明含有私人参考信息。分享前请检查敏感内容。组合包仅支持公开样板。</p></aside>
-   </div>
- </section>
- <section id="personal" class="subpage" hidden>
-   <p class="eyebrow">私有参考</p><h1>把喜欢的 Word 变成样板</h1>
-   <p>将 <code>年度回顾.docx</code> 和 <code>年度回顾.md</code> 放在同一个文件夹。说明里写下你想保留的版式。</p>
-   <div class="importer">
-    <div id="drop"><span data-icon="folder"></span><h2>拖入 Word 和同名说明</h2>
-    <p>只在当前浏览器内解析，文件不会上传。刷新后请重新选择。</p>
-    <div class="row"><label class="btn file">选择文件<input id="pairFiles" type="file" multiple accept=".docx,.md"></label><label class="btn outline file">选择文件夹<input type="file" id="pairDir" webkitdirectory multiple></label></div>
-    </div>
-    <div class="example"><h3>说明示例</h3><pre># 年度回顾
-标签：黑白、年报、三线表
-
-保留三级标题、表头下方的细线和页边距。
-正文和表格数据换成本次提供的材料。</pre><a href="说明示例.md" download="年度回顾.md">下载 .md 示例 ↓</a><p id="localNote" hidden>要长期保存，把两份文件放入 <code>ai文稿\word\我的参考</code>，双击上一级的「更新我的参考.cmd」，再刷新此页。</p></div>
-   </div>
-   <p id="report" role="status"></p>
-   <div class="row between"><h2>我的参考</h2><label class="search" id="personalSearch" hidden><span data-icon="search"></span><input type="search" id="myQuery" placeholder="搜索我的标题、标签和版式" aria-label="搜索私人参考"></label><button id="forget" class="flat" hidden>清空本次导入</button></div>
-   <div class="cards" id="myCards"></div>
- </section>
-</main>
-<dialog id="detail" aria-labelledby="detailTitle"><button id="close" aria-label="关闭" data-icon="close"></button><div id="inside"></div></dialog>
-<footer class="wrap"><a href="../../index.html" id="home">← 返回个人主页</a><span>样板工坊 · 创作参考</span><a href="catalog.json" download>下载公开索引 JSON</a></footer>
-<div class="toast" role="status" hidden id="toast"></div>
-</body>
+<body><a href="../atlas/reference/index.html">打开风格参考</a></body>
 </html>

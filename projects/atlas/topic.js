@@ -29,7 +29,7 @@
   const current=qs('#selector');
   current.innerHTML=`<div class="at-line"><span class="at-eyemark">${t.scope==='sample'?'互动演示':t.scope==='archive'?'互动案例':t.scope==='link'?'曲源':'参考资料'}</span><h2>${esc(t.name)}</h2></div><div class="at-line"><select aria-label="选择演示或参考资料" id="choose">${sibling.map(k=>`<option value="${k.id}" ${t.id===k.id?'selected':''}>${esc(k.name)}</option>`).join('')}</select>
    ${sibling.length>1?'<button class="at-btn" id="step">下一份 →</button>':''}
-   <button class="at-btn" data-keep="${t.id}"></button>${D.local?`<a href="/manage/?edit=${t.id}" class="at-btn">编辑</a>`:''}</div>`;
+   ${Atlas.referenceButton(t.id)}<button class="at-btn" data-keep="${t.id}"></button>${D.local?`<a href="/manage/?edit=${t.id}" class="at-btn">编辑</a>`:''}</div>`;
   qs('#choose').onchange=e=>open(e.target.value);
   if(qs('#step'))qs('#step').onclick=()=>open(sibling[(which+1)%sibling.length].id);
   const desk=qs('#bench');
@@ -42,7 +42,7 @@
   ${(t.assets?.length||t.scope==='custom')?`<p class="at-copytext">${esc(t.summary)}</p>`:''}
   ${t.source||t.rights?`<p class="at-note">${esc(t.source)}　${esc(t.rights)}</p>`:''}
   <div class="at-row at-take"><details><summary>查看参考说明与提示词</summary><p class="at-copytext">${esc(t.prompt||t.summary)}</p></details>
-  <div class="at-line"><button id="take" class="at-btn">复制给 AI</button><button id="note" class="at-btn">导出说明</button><button id="share" class="at-btn">复制链接</button></div></div>`;
+  <div class="at-line">${Atlas.referenceButton(t.id,'参考这份作品')}<button id="take" class="at-btn">复制参考说明</button><button id="note" class="at-btn">导出说明</button><button id="share" class="at-btn">复制链接</button></div></div>`;
   function mount(i=-1){
    if(cleanup)try{cleanup()}catch{}cleanup=undefined;
    const has=t.assets?.length,attached=has&&i>=0;
@@ -86,7 +86,7 @@
   return `<article class="at-card ${shown?.id===t.id?'is-active':''}"><a class="at-full" href="${itemURL(t)}" data-select="${t.id}">
     <div class="at-art" data-origin="${t.origin||''}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span class="at-glyph">${esc(glyph.slice(0,20))}</span>`}</div>
     <div class="at-miniinfo"><small>${esc(label(t.node))}</small><h3>${esc(t.name)}</h3><p>${esc(t.summary||t.prompt)}</p></div></a>
-    <div class="at-row at-controls"><button data-keep="${t.id}"></button><button data-select="${t.id}">打开 ↗</button></div></article>`;
+    <div class="at-row at-controls"><button data-keep="${t.id}"></button><button data-select="${t.id}">打开 ↗</button>${Atlas.referenceButton(t.id,'参考','ref-card')}</div></article>`;
  }
  function render(){
   const search=qs('#filter').value;

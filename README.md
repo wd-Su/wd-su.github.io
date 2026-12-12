@@ -1,8 +1,8 @@
 # 创作资产库
 
-[**浏览创作图谱 ↗**](https://wd-su.github.io/)　·　[按任务找参考](https://wd-su.github.io/?route=route-2#map)　·　[全部专题演示](projects/atlas/README.md)　·　[给 AI 的公开索引](https://wd-su.github.io/projects/atlas/catalog.json)
+[**浏览创作图谱 ↗**](https://wd-su.github.io/)　·　[按任务找参考](https://wd-su.github.io/?route=route-2#map)　·　[风格参考](https://wd-su.github.io/projects/atlas/reference/)　·　[全部专题演示](projects/atlas/README.md)　·　[给 AI 的公开索引](https://wd-su.github.io/projects/atlas/catalog.json)
 
-做一份研究简报、设计一座灯塔，或剪一支旅行短片。先选一个专题，动手调整参数，再把喜欢的参考加入选集，写明要借用的细节。不同专题可以放进同一份创作说明。
+写报告、画插图或剪短片时，可以先挑一份喜欢的作品，让 AI 从原件里读出整体风格。也可以到专题馆试排文档、对比画风、试听配乐，再决定用哪一份。
 
 | 从哪里开始 | 专题入口 |
 | --- | --- |
@@ -13,7 +13,13 @@
 
 试试[研究报告路线](https://wd-su.github.io/?route=route-1#map)，从数据到成稿逐步挑选。也可以对比[同一座灯塔的八种画法](https://wd-su.github.io/projects/atlas/art/)与[五种三维造型](https://wd-su.github.io/projects/atlas/model/)，看看哪些特征能从纸面带进空间。
 
-[样板工坊](https://wd-su.github.io/projects/studio/)继续提供 58 套源文件与说明，支持[组合下载](https://wd-su.github.io/projects/studio/#mix)。新首页的「我的选集」用来跨专题整理参考，浏览器会记住选中的条目。
+## 用一份旧报告带出新报告的风格
+
+打开[风格参考](https://wd-su.github.io/projects/atlas/reference/)，选择自己的报告，或先用[学术三线表](https://wd-su.github.io/projects/atlas/reference/?id=word-threeline)试一遍。只选一份 DOCX 就可以，浏览器会尝试识别标题层级、段落和表格样式。
+
+> 请用这次的实验数据写一份报告，整体风格参考附件。误差分析写详细些，缺少的数据标明待补。
+
+任务说明和标签都可以留空。只在有明确要求时选标签，比如「黑白打印」。复制说明或下载 ZIP，再把参考原件和本次材料一起交给 AI。自选文件只在当前页面读取，不会上传，分享前请检查文件中的个人信息。
 
 ## 三个专题工具
 
@@ -51,9 +57,9 @@
 
 ## 本地浏览
 
-下载仓库并解压，用浏览器打开根目录的 `index.html`。多数演示支持离线浏览。部分附件预览、WAV 混音导出需要通过 HTTP 打开，请在仓库目录运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 [本机站点](http://127.0.0.1:8000/)。
+下载仓库并解压，用浏览器打开根目录的 `index.html`。多数演示支持离线浏览。部分附件预览、参考文件打包和 WAV 混音导出需要通过 HTTP 打开，请在仓库目录运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 [本机站点](http://127.0.0.1:8000/)。
 
-想了解各项目的用法和文件结构，可阅读 [样板工坊](projects/studio/README.md) · [镜间手册](projects/film/README.md) · [形色档案](projects/animation/README.md) · [声景选集](projects/music/README.md)。
+想了解各项目的用法和文件结构，可阅读 [源文件目录](projects/studio/README.md) · [镜间手册](projects/film/README.md) · [形色档案](projects/animation/README.md) · [声景选集](projects/music/README.md)。
 
 ## 素材与反馈
 

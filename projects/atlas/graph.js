@@ -326,7 +326,7 @@ window.createAtlasGraph=()=>{
    <div class="at-art x-${key}">${picture?`<img alt="" src="${esc(picture)}">`:`<span class="at-type">${esc(n.title.slice(0,2))}</span>`}</div>
    <div class="at-info">${nav?`<div class="g-breadcrumbs">${nav}</div>`:''}<h2 title="${esc(title)}">${esc(title)}</h2>
    <p>${esc(text)}</p>${shortcuts?`<div class="g-shortcuts">${shortcuts}</div>`:''}
-   ${asset?`<button class="at-btn" data-keep="${n.id}"></button>`:''}${action}</div>`;
+   ${asset?`${Atlas.referenceButton(n.id)}<button class="at-btn" data-keep="${n.id}"></button>`:''}${action}</div>`;
   if(asset)sync();
   if(asset&&data.scope==='archive'&&!window.PLATES&&!hasThumbs){
    hasThumbs=true;const s=document.createElement('script');s.src=src('thumbs.js');s.onload=()=>{if(shown)details(selected)};document.head.append(s)

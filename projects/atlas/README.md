@@ -1,12 +1,18 @@
 # 创作图谱
 
-[打开首页](https://wd-su.github.io/) · [按任务选参考](https://wd-su.github.io/?route=route-2#map) · [浏览全部专题](https://wd-su.github.io/#topics) · [查看索引](https://wd-su.github.io/projects/atlas/catalog.json)
+[打开首页](https://wd-su.github.io/) · [按任务选参考](https://wd-su.github.io/?route=route-2#map) · [浏览全部专题](https://wd-su.github.io/#topics) · [风格参考](https://wd-su.github.io/projects/atlas/reference/) · [查看索引](https://wd-su.github.io/projects/atlas/catalog.json)
 
 在[首页图谱](https://wd-su.github.io/#map)点击圆形节点，可逐级展开领域、专题、细类和资料。试着点「Word → 报告与论文 → 学术三线表」，再用详情面板打开原件。拖动节点可以调整布局，拖动空白处可平移。滚轮或双指缩放，点击「重置图谱」会恢复初始布局。拖动只影响当前浏览视图。
 
 开启「任务连线」，虚线会标出一条任务路线中相邻的专题。搜索结果中的「定位」能直接展开通往目标的路径。点击结果标题则直接跳转。资料较多时，图谱每组显示十个节点，可在画布下方换组。
 
-进入专题后，上半页用同一组素材试不同参数，下半页可以筛选分类、下载文件和摘录提示词。「我的选集」可以跨馆收集，置顶主要参考，写下借用范围，导出一份 Markdown 创作说明。选集保存在浏览器里。在网站点「打包选集 ZIP」可以下载选中资料的说明、源文件与附件。互动案例和外部资源以参考卡和来源链接收录。若只想借用样板的某些特征，可以在[样板组合](https://wd-su.github.io/projects/studio/#mix)逐项指定范围。
+## 把作品交给 AI 作参考
+
+1. **选一份主参考。** 试试[学术三线表](https://wd-su.github.io/projects/atlas/reference/?id=word-threeline)，或从任意专题选择一份喜欢的作品。想跨专题找灵感，可以把作品加入「我的选集」，置顶最喜欢的一份。导入选集时，第一份是主参考，其余作品提供补充灵感。
+2. **按需补充要求。** 任务说明可以只写一句「用这次的数据写实验报告，重点讨论误差来源」。作品本身的标签帮助你查找资料，只有在[风格参考](https://wd-su.github.io/projects/atlas/reference/)里主动点选的标签才会成为本次明确要求。如果经常需要「深蓝表头、白色文字」，可把这句话保存为自定义标签，以后再选。
+3. **交给 AI。** 复制说明，按需附上原件和本次材料。也可以下载 ZIP，其中会包含所选作品可用的原件或预览图。互动案例提供预览和原页，外部曲目保留来源链接。使用前请核对相应署名和许可。
+
+也可以直接选择自己的文件。浏览器会尝试从 DOCX 提取标题、段落和表格等风格线索，实际版式以原件为准。文件只在当前页面读取，不会上传，刷新后需重新选择。选集和自定义标签保存在当前浏览器里。分享原件前请检查姓名、批注、修订记录和文档属性。
 
 ## 各馆可以试什么
 
@@ -32,7 +38,7 @@
 
 ## 给能读取网页的 AI
 
-> 读取 https://wd-su.github.io/projects/atlas/catalog.json ，按我的任务在不同专题里找三份互补的参考。给出编号、可借用的参数和原页链接。主参考负责整体风格，辅助参考只影响指定部分。先给两种明显不同的尝试，样例中的人物、数据和事实全部替换。
+> 从[公开索引](https://wd-su.github.io/projects/atlas/catalog.json)里找一份适合实验报告的参考，给出编号和原页链接。先读原件，参考整体结构和排版习惯，用这次的材料完成报告。旧报告中的数据和结论不要沿用。
 
 - `nodes` 是「领域 → 专题 → 细类」的分类树。`parent` 指向上级编号。`items[].node` 是资料归属，`related` 是显式关联，`tasks[].topics` 是可按顺序遍历的任务路线。
 - `items` 可按 `name`、`tags`、`summary` 和 `prompt` 查找。`scope` 会标明内置样板、互动参考、外部曲源或者加入的资料。`files`、`kit` 和 `preview` 的相对路径从 `https://wd-su.github.io/projects/studio/` 开始解析。附加资料使用 `https://wd-su.github.io/projects/atlas/media/` 加 `assets[].key`。
