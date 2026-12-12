@@ -2,7 +2,7 @@
 
 [打开首页](https://wd-su.github.io/) · [按任务选参考](https://wd-su.github.io/?route=route-2#map) · [浏览全部专题](https://wd-su.github.io/#topics) · [查看索引](https://wd-su.github.io/projects/atlas/catalog.json)
 
-从图谱上点进任意专题。上半页用同一组素材试不同参数，下半页可以筛选分类、下载文件和摘录提示词。「我的选集」可以跨馆收集，置顶主要参考，写下借用范围，导出一份 Markdown 创作说明。选集保存在浏览器里。要把多个内置源文件一起下载，请使用[样板组合](https://wd-su.github.io/projects/studio/#mix)。
+从图谱上点进任意专题。上半页用同一组素材试不同参数，下半页可以筛选分类、下载文件和摘录提示词。「我的选集」可以跨馆收集，置顶主要参考，写下借用范围，导出一份 Markdown 创作说明。选集保存在浏览器里。在网站点「打包选集 ZIP」可以下载选中资料的说明、源文件与附件。互动案例和外部资源以参考卡和来源链接收录。若只想借用样板的某些特征，可以在[样板组合](https://wd-su.github.io/projects/studio/#mix)逐项指定范围。
 
 ## 各馆可以试什么
 
