@@ -13,6 +13,12 @@
 
 试试[研究报告路线](https://wd-su.github.io/?route=route-1#map)，从数据到成稿逐步挑选。也可以对比[同一座灯塔的八种画法](https://wd-su.github.io/projects/atlas/art/)与[五种三维造型](https://wd-su.github.io/projects/atlas/model/)，看看哪些特征能从纸面带进空间。
 
+## 按任务挑选参考
+
+[旅行短片](https://wd-su.github.io/?route=route-2#map)把摄影、镜头、配音、配乐和音效排在一条路线上。点「配乐」就能在这一步筛选曲目。点名称看预览，点旁边的箭头打开资料。复制地址栏链接，可以把当前步骤和选中的参考一起分享。
+
+想看看还有哪些相近的素材，点「图中定位」。图谱会展开这份资料的上级分类。点节点可展开或收拢，拖动节点调整位置，滚轮或双指缩放。打开「任务连线」能看到专题间的先后顺序。
+
 ## 用一份旧报告带出新报告的风格
 
 打开[风格参考](https://wd-su.github.io/projects/atlas/reference/)，选择自己的报告，或先用[学术三线表](https://wd-su.github.io/projects/atlas/reference/?id=word-threeline)试一遍。只选一份 DOCX 就可以，浏览器会尝试识别标题层级、段落和表格样式。

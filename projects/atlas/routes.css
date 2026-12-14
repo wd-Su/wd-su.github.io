@@ -1,0 +1,91 @@
+/* 路线、当前步骤与参考资料 */
+.task-mode #network{display:flex;flex-direction:column;align-items:stretch;min-width:0;gap:14px;margin:16px 0 12px}
+.task-mode .at-mapbar{flex-wrap:wrap;gap:8px}
+.task-mode #mission{max-width:min(48%,300px)}
+.task-title,.task-head,.task-foot,.step-name,.route-step-nav,#taskPager{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.task-title{align-items:flex-end;flex-wrap:wrap;gap:4px 12px}
+.task-title h2{font:700 29px/1.4 var(--serif);overflow-wrap:anywhere}
+.task-title>div{min-width:0}
+.task-title p,.task-title>span,.task-head>span,.task-empty{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.task-title>span{font-variant-numeric:tabular-nums}
+.task-mode .at-route{--gutter:14px;position:relative;display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;overflow:auto;scrollbar-width:thin;gap:var(--gutter);scroll-snap-type:x proximity;padding:3px 0 8px}
+.task-mode .at-route article{position:relative;min-width:118px;flex:0 0 calc((100% + var(--gutter)) / var(--steps) - var(--gutter));max-width:300px;scroll-snap-align:start}
+.task-mode .at-route article:not(:last-child):before{content:"";position:absolute;top:14px;left:50%;width:calc(100% + var(--gutter));border-top:1px solid #9caea4}
+.at-route button[data-step]{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;border-radius:7px}
+.at-route button:focus-visible{outline-offset:-3px}
+.step-n{display:grid;place-items:center;background:var(--paper);border:1px solid var(--ink2);color:var(--ink2);border-radius:50%;width:29px;height:29px;font:600 12px/1 Consolas,monospace;box-shadow:0 0 0 5px #f5f5ed}
+.task-mode .step-cover{width:100%;aspect-ratio:1.64;max-height:134px;border-radius:6px 6px 0 0;border:1px solid #c6cec4;border-bottom:0}
+.task-mode .step-cover .at-type{display:block;font-size:32px;padding:12px}
+.step-name{background:var(--paper);padding:8px 10px;width:100%;border:1px solid #c6cec4;border-top:0;border-radius:0 0 6px 6px;margin-top:-8px;gap:4px}
+.step-name b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.step-name small{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.at-route [aria-pressed=true] :is(.step-n,.step-name){background:var(--ink2);border-color:var(--ink2);color:#fff}
+.at-route [aria-pressed=true] .step-cover,.at-route button:hover :is(.step-cover,.step-name){border-color:var(--ink2)}
+.task-collection{background:var(--paper);border:1px solid #c8d2c8;border-radius:7px;padding:12px 16px;flex:1;min-width:0}
+.task-head{justify-content:flex-start;flex-wrap:wrap;gap:6px 10px}
+#taskTopic{color:var(--ink2);font-size:16px;overflow-wrap:anywhere}
+#routeSubject:hover,.task-foot button:hover{text-decoration:underline;text-underline-offset:4px}
+.task-head label{margin-left:auto;display:flex;align-items:center;gap:7px;background:#f6f7f1;padding:5px 9px;border-radius:4px;color:var(--muted)}
+#taskQuery{font-size:13px;min-width:0;width:154px;background:none;border:0}
+#taskResults{margin-top:10px;display:grid;gap:4px 10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.task-result{display:flex;min-width:0}
+.task-result a{display:flex;align-items:center;justify-content:center;width:35px;color:#60736b;border-radius:4px}
+.task-result a:hover{color:var(--ink2);background:#eef2ea}
+#taskResults button{display:flex;min-width:0;flex:1;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:8px 10px;font-size:14px;color:#364b45;border-radius:4px;border-left:3px solid transparent}
+#taskResults button b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#taskResults svg{flex:none}
+#taskResults button:hover{background:#f0f3eb}
+#taskResults [aria-pressed=true]{background:color-mix(in srgb,var(--ink2) 8%,white);color:var(--ink2);border-color:var(--ink2)}
+#taskResults [aria-pressed=true] b{font-weight:650}
+.task-empty{grid-column:1/-1;padding:8px}
+#taskPager{justify-content:flex-end;color:var(--muted);margin-top:6px;font:12px monospace}
+#taskPager button{font-size:16px;padding:0 8px;border:1px solid var(--line);border-radius:4px}
+.route-step-nav{margin-left:auto}
+.task-mode #keys button{padding:6px}
+.task-mode #spot h2,.task-mode #spot p{display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.task-mode #spot h2{font-size:23px}
+.task-mode #spot p{-webkit-line-clamp:5}
+.task-mode #spot .at-label{overflow-wrap:anywhere}
+.task-mode #spot .at-label svg{flex:none}
+.task-mode #spot .at-art{height:clamp(170px,16vw,232px)}
+.task-save{margin:9px 0}
+.task-save .at-btn{font-size:13px;padding:7px 10px}
+.task-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:13px}
+.task-foot .at-action{margin:0;border:none;padding:0}
+.task-foot button{font-size:14px;color:var(--muted)}
+@media(max-width:1090px){.task-mode .at-route{--gutter:9px}.task-mode .at-map{padding:14px}.task-mode .step-name{padding:8px}}
+@media(max-width:920px){
+ .task-mode{grid-template-columns:minmax(0,1fr)}
+ .task-mode #spot{display:grid;grid-template-columns:30% minmax(0,1fr)}
+ .task-mode #spot .at-art{height:100%;min-height:170px}
+ .task-mode #spot p{-webkit-line-clamp:3}
+}
+@media(max-width:565px){
+ #census{font-size:10px;letter-spacing:.035em}
+ .task-mode .at-map{padding:11px}
+ .task-mode #modes button{min-width:65px;padding-inline:7px}
+ .task-mode #mission{max-width:calc(100% - 150px);padding-inline:6px}
+ .task-mode #network{gap:8px;margin:12px 0 6px}
+ .task-mode .at-route article{min-width:113px}
+ .task-title h2{font-size:23px}
+ .task-title p,.task-title>span{font-size:12px}
+ .task-collection{padding:10px}
+ .task-head label{width:100%;margin:0}
+ #taskQuery{flex:1}
+ #taskResults{grid-template-columns:1fr;gap:1px}
+ #taskResults button{padding:6px 8px;font-size:13px}
+ .task-mode #spot{display:flex}
+ .task-mode #spot .at-art{height:156px;min-height:0}
+ .task-mode #spot h2{font-size:20px}
+ .task-mode #spot .at-info{gap:5px;padding:13px}
+ .task-mode #keys strong{display:none}
+ .task-mode .step-name b,.task-mode .step-name small{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .task-mode .at-route{scroll-behavior:smooth}
+ .task-mode .at-route article{animation:task-arrive .32s cubic-bezier(.2,.8,.3,1) calc(var(--order)*45ms) backwards}
+ .task-mode .at-route :is(.step-n,.step-name,.step-cover),#taskResults button{transition:background-color .18s,color .18s,border-color .18s,transform .18s}
+ .task-mode [data-step]:hover .step-n{transform:translateY(-2px)}
+ .task-mode #spot .at-info,.task-mode #spot .at-art,#taskResults button{animation:task-arrive .22s ease-out}
+ @keyframes task-arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+}

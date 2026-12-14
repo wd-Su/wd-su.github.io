@@ -4,9 +4,13 @@
 .graph-mode #relations{display:flex;align-items:center;gap:6px;background:#fffefbf2;border:1px solid #c8d0c6;border-radius:6px;position:absolute;left:7px;top:3px;height:33px;padding-inline:10px;z-index:2;font-size:12px;color:#2e4c42}
 #relations:before{content:"";width:15px;border-top:2px dashed currentColor}
 .graph-mode #relations[aria-pressed=true]{color:#fff;background:#1b433b}
-.connections .g-flow{opacity:.4;color:#687e77}
+.connections .g-flow{opacity:.58;color:#60786e}
 .connections .g-flow>text{display:none}
-.connections .g-flow.marked{color:#a94027;opacity:.92}
+.connections .g-flow.marked{color:#ad4927;opacity:1}
+.connections .g-flow>path:first-child{stroke-dasharray:5 5;stroke-linecap:round;animation:g-route-flow 2.4s linear 2}
+.connections .g-flow.marked>path:first-child{animation:g-route-active 1.8s linear infinite}
+@keyframes g-route-flow{to{stroke-dashoffset:-30}}
+@keyframes g-route-active{to{stroke-dashoffset:-30}}
 #found .g-result{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 #found .g-result a{flex:1;border:0;min-width:0}
 .g-result button{color:#155344;padding:2px 8px;border-radius:4px;background:#e7eee6;font-size:12px}
@@ -38,7 +42,11 @@
 .graph-mode #keys{min-height:37px;gap:6px;line-height:1.4;flex-shrink:0}
 .graph-mode #keys button{padding:1px;max-width:138px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 .g-routes,.g-pager{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--muted)}
-.graph-mode #keys .g-routes button{color:var(--muted);font-size:12px}
+.graph-mode #keys .g-routes{overflow:auto;max-width:48%;scrollbar-width:thin}
+.graph-mode #keys .g-routes button{color:var(--muted);font-size:12px;flex:none}
+.g-related-tasks{display:flex;align-items:baseline;gap:5px 11px;flex-wrap:wrap;font-size:12px;color:var(--muted);line-height:1.55}
+.g-related-tasks button{color:var(--ink2);font-weight:600;overflow-wrap:anywhere}
+.g-related-tasks button:hover{text-decoration:underline}
 .g-breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .g-shortcuts{display:flex;align-items:flex-start;flex-wrap:wrap;gap:5px;margin:3px 0 5px;max-height:108px;overflow:auto}
 .g-shortcuts button{text-align:left;min-width:0;max-width:100%;font-size:12px;color:var(--ink2);background:color-mix(in srgb,var(--ink2) 7%,#fff);border-radius:4px;padding:4px 8px;overflow-wrap:anywhere}
@@ -49,9 +57,12 @@
 .g-wide.graph-mode{position:fixed;inset:12px;z-index:50;width:auto;height:auto;box-shadow:0 0 0 20px #193528b3}
 .g-wide.graph-mode #spot .at-art{height:29vh}
 .g-wide.graph-mode .g-shortcuts{max-height:29vh}
-.g-node{cursor:pointer;outline:none;color:var(--g);transition:opacity .18s}
-.g-node text,.connections text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:currentColor;font-weight:630}
-.g-node .g-target{fill:transparent;stroke:transparent;stroke-width:3}
+.g-node{cursor:pointer;outline:none;color:var(--g);transition:opacity .16s}
+.g-node.g-arriving{transition:none}
+.retiring,.retiring *{pointer-events:none}
+.g-ghost{color:var(--g)}
+.g-node text,.g-ghost text,.connections text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:currentColor;font-weight:630}
+.g-target{fill:transparent;stroke:transparent;stroke-width:3}
 .g-aura{fill:none;stroke:var(--g);stroke-width:2;opacity:0}
 .g-body{fill:#fffefa;stroke:var(--g);stroke-width:1.5}
 .g-root .g-body,.g-group .g-body{fill:var(--g);stroke-width:1}
@@ -67,16 +78,20 @@
 .g-section .g-body{stroke-width:1.4}
 .g-badge circle{fill:#fffefa;stroke:var(--g);stroke-width:1.2}
 .g-badge path{stroke:var(--g);stroke-width:1.8;fill:none;stroke-linecap:round}
-.g-node.g-mute{opacity:.55}
+.g-node.g-mute{opacity:.48}
+.g-node .g-aura,.g-node .g-body{transition:opacity .16s,fill .16s,stroke-width .16s}
+.g-node.g-lit:not(.picked) .g-aura{opacity:.28}
 .g-node.picked .g-aura{opacity:.88;stroke-width:2}
 .g-node.picked .g-body{stroke-width:2.6}
 .g-node.picked:not(.g-root):not(.g-group) .g-body{fill:color-mix(in srgb,var(--g) 24%,#fff)}
 .g-node:hover .g-aura,.g-node:focus-visible .g-aura{opacity:1;stroke-width:3}
+.g-drag .g-node.g-held .g-aura{opacity:.38;stroke-width:6}
 .g-node:focus-visible .g-aura{stroke-dasharray:4 3}
 .connections{pointer-events:none}
-.g-edge,.g-extra{opacity:.5;color:var(--g)}
+.g-edge,.g-extra{opacity:.5;color:var(--g);transition:opacity .16s}
+.g-hovering .connections>g:not(.marked){opacity:.19}
 .g-edge path,.g-extra path{fill:none;stroke:currentColor;stroke-width:1.35}
-.g-extra path{stroke-dasharray:4 4}
+.g-extra path:first-child{stroke-dasharray:4 4}
 .connections .g-tip{fill:currentColor;stroke:none}
 .connections .marked{opacity:.96}
 .connections .marked>path:first-child{stroke-width:2}
@@ -107,11 +122,13 @@
  .graph-mode #graphHint{left:10px;font-size:11px;max-width:calc(100% - 137px)}
  .graph-mode #keys{font-size:12px;gap:3px 6px;min-height:33px}
  .graph-mode #keys button{max-width:93px}
- .g-routes{display:none}
  .graph-mode #spot .at-info{padding:12px 15px;gap:6px}.graph-mode #spot .at-action{padding-top:7px}
  .g-wide.graph-mode{inset:0;border:0;border-radius:0}
  .g-wide.graph-mode #spot p,.g-wide.graph-mode .g-shortcuts{display:none}
  .graph-mode #mapTip{display:block;font-size:0}
  .graph-mode #mapTip:after{content:"双指缩放";font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){.g-node{transition:none}}
+@media(prefers-reduced-motion:reduce){
+ .g-node,.g-node .g-aura,.g-node .g-body,.g-edge,.g-extra{transition:none}
+ .connections .g-flow>path:first-child,.connections .g-flow.marked>path:first-child{animation:none}
+}

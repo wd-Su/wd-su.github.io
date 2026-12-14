@@ -9,6 +9,37 @@
  const parent=n=>nodes.get(n?.parent),topic=t=>{const n=nodes.get(t.node);return n.type==='section'?parent(n):n;};
  const group=t=>parent(topic(t));
  const entries=id=>D.items.filter(t=>topic(t).id===id);
+ // 专题的步骤顺序由路线定义。资料和细类可改用明确指定的任务，空数组表示无任务。
+ const steps=new Map(D.tasks.map(r=>[r.id,new Map(r.topics.map(k=>[k,[]]))]));
+ const byItem=new Map();
+ function assigned(t){
+   if(Array.isArray(t.taskIds))return t.taskIds;
+   if(t.node)return assigned(nodes.get(t.node));
+   if(t.type==='section')return assigned(parent(t));
+   return D.tasks.filter(r=>r.topics.includes(t.id)).map(r=>r.id);
+ }
+ function bucket(rid,id){
+   const route=steps.get(rid);
+   if(!route)return;
+   if(!route.has(id))route.set(id,[]);
+   return route.get(id);
+ }
+ for(const n of D.nodes)if(n.type==='section'&&Array.isArray(n.taskIds)){
+   for(const rid of n.taskIds)bucket(rid,n.parent);
+ }
+ for(const t of D.items){
+   const ids=new Set(assigned(t));
+   byItem.set(t.id,ids);
+   for(const rid of ids)bucket(rid,topic(t).id)?.push(t);
+ }
+ const routeTopics=r=>Array.from(steps.get(r.id).keys());
+ const routeEntries=(r,id)=>steps.get(r.id)?.get(id)||[];
+ const routesFor=t=>{
+   if(!t)return [];
+   if(t.type==='topic')return D.tasks.filter(r=>steps.get(r.id).has(t.id));
+   const ids=byItem.get(t.id)||new Set(assigned(t));
+   return D.tasks.filter(r=>ids.has(r.id));
+ };
  const src=f=>studio+f, asset=f=>base+'media/'+f.key;
  const preview=t=>{
    if(!t)return '';
@@ -30,7 +61,7 @@
  const idurl=id=>encodeURIComponent(id);
  const tags=t=>(t.tags||[]).map(x=>'<span>'+esc(x)+'</span>').join('');
  function matches(t,v){
-  const s=[t.id,t.name,t.summary,...t.tags,t.prompt,t.source,topic(t).title,nodes.get(t.node).title].join(' ').toLowerCase();
+  const s=[t.id,t.name,t.summary,...t.tags,t.prompt,t.source,topic(t).title,nodes.get(t.node).title,...routesFor(t).map(r=>r.title)].join(' ').toLowerCase();
   return v.toLowerCase().trim().split(/\s+/).every(k=>s.includes(k));
  }
  const colors=['#b6452b','#1a7266','#485f94','#956223'];
@@ -137,5 +168,5 @@
  qs('#at-tray').onclick=openTray;
  document.addEventListener('click',e=>{const b=e.target.closest('[data-keep]');if(b)toggle(b.dataset.keep)});
  sync();
- window.Atlas={D,root,base,studio,qs,esc,nodes,items,groups,topics,categories,parent,topic,group,entries,src,asset,preview,cover,topicURL,itemURL,examples,example,link,tags,matches,icon,admin,flash,copy,download,sync,ref,referenceURL,referenceButton,publicURL};
+ window.Atlas={D,root,base,studio,qs,esc,nodes,items,groups,topics,categories,parent,topic,group,entries,routesFor,routeTopics,routeEntries,src,asset,preview,cover,topicURL,itemURL,examples,example,link,tags,matches,icon,admin,flash,copy,download,sync,ref,referenceURL,referenceButton,publicURL};
 })();

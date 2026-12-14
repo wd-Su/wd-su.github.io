@@ -6,8 +6,8 @@ window.createAtlasGraph=()=>{
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  const set=(el,values)=>{for(const key in values)el.setAttribute(key,values[key])};
  set(svg,{role:'group','aria-label':'可拖动的创作图谱，按 Tab 选节点，回车展开，方向键移动'});
- svg.innerHTML='<g class="camera"><g class="connections"></g><g class="points"></g></g>';
- const camera=qs('.camera',svg),lines=qs('.connections',svg),points=qs('.points',svg);
+ svg.innerHTML='<g class="camera"><g class="connections"></g><g class="retiring" aria-hidden="true"></g><g class="points"></g></g>';
+ const camera=qs('.camera',svg),lines=qs('.connections',svg),points=qs('.points',svg),retiring=qs('.retiring',svg);
  const tree=new Map(),root='atlas-root',cap=10;
  const add=(id,title,type,parent,data)=>tree.set(id,{id,title,type,parent,data,children:[],count:type==='item'?1:0});
  add(root,'创作','root','');
@@ -20,6 +20,10 @@ window.createAtlasGraph=()=>{
   return n.count;
  }
  compute(tree.get(root));
+ // 为新增的小领域保留中轴上的空位，优先让专题较多的领域占据四角。
+ const compact=groups.length<=6;
+ const corners=groups.length>4&&compact?[...groups].sort((a,b)=>tree.get(b.id).children.length-tree.get(a.id).children.length).slice(0,4):groups;
+ const slots=[...groups.filter(n=>corners.includes(n)),...groups.filter(n=>!corners.includes(n))].map(n=>n.id);
  const path=n=>{const out=[];while(n){out.unshift(n);n=tree.get(n.parent)}return out};
  const groupOf=n=>path(n).find(q=>q.type==='group');
  const topicOf=n=>path(n).find(q=>q.type==='topic');
@@ -31,7 +35,7 @@ window.createAtlasGraph=()=>{
  const rad={root:37,group:37,topic:27,section:34,item:33};
  const gap=14,maxDistance=2*Math.max(...Object.values(rad))+gap;
  const levels={root:'全部',group:'领域',topic:'专题',section:'细类',item:'资料'};
- let links=[],moving=0,gesture=null,pinch=null,hoverId='',hasThumbs=false;
+ let links=[],moving=0,gesture=null,pinch=null,hoverId='',hasThumbs=false,departures=[];
  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi)),deg=Math.PI/180;
  function shownChildren(n){
   if(!expanded.has(n.id))return [];
@@ -52,12 +56,22 @@ window.createAtlasGraph=()=>{
   if(n.type==='root')return [0,0];
   const ancestor=layout.get(n.parent);
   if(n.type==='group'){
-   if(total<=4)return [(index%2?1:-1)*(portrait?86:185),(index<2?-1:1)*(portrait?151:94)];
+   if(compact){
+    const slot=slots.indexOf(n.id);
+    if(slot<4)return [(slot%2?1:-1)*(portrait?86:185),(slot<2?-1:1)*(portrait?151:94)];
+    const sign=slot===4?-1:1;
+    return portrait?[sign*96,0]:[0,sign*98];
+   }
    const a=(index/total)*Math.PI*2-Math.PI*.75,r=Math.max(280,total*68);
    return [Math.cos(a)*r*(portrait?.76:1.25),Math.sin(a)*r*(portrait?1.2:.8)];
   }
   const k=total===1?.5:index/(total-1),x=ancestor.x,y=ancestor.y;
-  if(n.type==='topic'&&groups.length<=4&&total<=6){
+  if(n.type==='topic'&&compact&&total<=6){
+   if(slots.indexOf(n.parent)>=4){
+    const sign=slots.indexOf(n.parent)===4?-1:1;
+    const offset=(index-(total-1)/2)*74;
+    return portrait?[x+sign*100,y+offset]:[x+offset,y+sign*100];
+   }
    const a=(-22+156*k)*deg,dirX=Math.sign(x)||1,dirY=Math.sign(y)||1;
    const long=portrait?119:162,short=portrait?94:106;
    return [x+dirX*(portrait?short*Math.sin(a):long*Math.cos(a)),y+dirY*(portrait?long*Math.cos(a):short*Math.sin(a))];
@@ -71,7 +85,7 @@ window.createAtlasGraph=()=>{
   return [x+Math.cos(a)*r,y+Math.sin(a)*r];
  }
  // 只固定指针或方向键正在移动的节点。之前拖过的位置是布局偏好，仍要参与碰撞。
- function separate(list,hold,preferPins=false){
+ function separate(list,hold,preferPins=false,yieldNew=false){
   let overlap=0;
   // 节点多时按横坐标筛掉远处的节点，下一轮再按推开后的位置排序。
   const sweep=list.length>64;
@@ -86,18 +100,20 @@ window.createAtlasGraph=()=>{
    overlap=Math.max(overlap,depth);
    const dx=len?x/len*depth:depth,dy=len?y/len*depth:0;
    let a=p===hold?0:q===hold?1:.5;
+   if(yieldNew&&p.entering!==q.entering&&a===.5)a=p.entering?1:0;
    if(preferPins&&pins.has(p.id)!==pins.has(q.id))a=pins.has(p.id)?0:1;
    p.x+=dx*a;p.y+=dy*a;q.x-=dx*(1-a);q.y-=dy*(1-a);
   }
   return overlap;
  }
- function settle(list,hold){
+ function settle(list,hold,remember=true){
   // 连锁碰撞时把位移逐个传下去，空旷时一次检查即可退出。
   for(let i=0;i<96;i++){
-   const depth=separate(list,hold);
+   // 新分支先自己让位，避免刚出现的第一帧把原有节点挤开。
+   const depth=separate(list,hold,false,!remember&&i<22);
    if(depth<.01||i>=47&&depth<.5)break;
   }
-  for(const p of list)if(pins.has(p.id))pins.set(p.id,[p.x,p.y]);
+  if(remember)for(const p of list)if(pins.has(p.id))pins.set(p.id,[p.x,p.y]);
  }
  function moveNode(p,x,y){
   const list=[...layout.values()],dx=x-p.x,dy=y-p.y;
@@ -113,7 +129,7 @@ window.createAtlasGraph=()=>{
   }
   settle(list,p);pins.set(p.id,[p.x,p.y]);paint();
  }
- function arrange(){
+ function arrange(animate){
   const last=new Map(layout);layout.clear();
   function visit(k,i,count){
    const n=tree.get(k),[x,y]=pins.get(k)||basePosition(n,i,count);
@@ -140,9 +156,31 @@ window.createAtlasGraph=()=>{
    if(!separate(list,null,true))break;
   }
   settle(list);
+  // 密集总览避免每帧重排几百个圆，仅做镜头移动和透明度过渡。
+  const glide=animate&&list.length<=120;
   for(const p of list){
-   const prior=last.get(p.id)||last.get(p.n.parent)||p;
-   p.ox=prior.x;p.oy=prior.y;
+   const old=last.get(p.id),parent=layout.get(p.n.parent);
+   p.entering=animate&&!old;
+   p.ox=glide&&old?old.x:p.x;p.oy=glide&&old?old.y:p.y;
+   if(glide&&!old&&parent){
+    const dx=p.x-parent.x,dy=p.y-parent.y;
+    const span=Math.max(.56,(p.r+parent.r+gap)/(Math.hypot(dx,dy)||1));
+    p.ox=parent.x+span*dx;p.oy=parent.y+span*dy;
+   }
+   p.delay=p.entering&&parent ? .27+Math.min(7,parent.n.children.indexOf(p.id)%cap)*.018 : 0;
+  }
+  // 旧节点只做退场，立即移出键盘、指针命中和碰撞集合。
+  if(animate&&last.size<=120)for(const [id,old] of last){
+   if(layout.has(id))continue;
+   let ancestor=tree.get(old.n.parent);
+   while(ancestor&&!layout.has(ancestor.id))ancestor=tree.get(ancestor.parent);
+   if(!ancestor)continue;
+   const el=old.el,edge=document.createElementNS(svg.namespaceURI,'path');
+   el.removeAttribute('data-node');el.removeAttribute('tabindex');
+   el.classList.replace('g-node','g-ghost');
+   set(edge,{stroke:old.n.color,'stroke-width':1.4});
+   retiring.prepend(edge);retiring.append(el);
+   departures.push({el,edge,old,to:layout.get(ancestor.id)});
   }
  }
  function fit(list,limit=1.18){
@@ -182,6 +220,7 @@ window.createAtlasGraph=()=>{
   const point=document.createElementNS(svg.namespaceURI,'g');
   set(point,{'data-node':id,'class':'g-node g-'+n.type,tabindex:'0',role:'button','aria-label':name(n),style:'--g:'+n.color});
   if(kids)set(point,{'aria-expanded':String(open)});
+  if(p.entering)point.classList.add('g-arriving');
   point.innerHTML=`<title>${esc(name(n))}</title><circle class="g-target" r="${r+5}"/><circle class="g-aura" r="${r+5}"/><circle class="g-body" r="${r}"/>${label(n)}
    ${kids?`<g class="g-badge" transform="translate(${r*.74} ${r*.68})"><circle r="8.8"/><path d="M-3.8 0H3.8${open?'':'M0 -3.8V3.8'}"/></g>`:''}`;
   p.el=point;points.append(point);
@@ -195,13 +234,41 @@ window.createAtlasGraph=()=>{
   if(extra==='task'){el.classList.add('g-flow');lines.prepend(el)}else lines.append(el);
   links.push({a,b,extra,el,path:el.children[0],tip:el.children[1],text:el.children[2]});
  }
- function paint(t=1){
+ function clearDepartures(){
+  retiring.replaceChildren();departures=[];
+ }
+ function paint(t=1,phase=1){
+  // 过渡帧也解算碰撞。只更新显示坐标，不改最终布局和用户锚点。
+  if(phase<1&&layout.size<=120){
+   const frame=[];
+   for(const p of layout.values())frame.push({p,entering:p.entering,r:p.r,x:p.ox+(p.x-p.ox)*t,y:p.oy+(p.y-p.oy)*t});
+   settle(frame,frame.find(q=>q.p.id===selected.id),false);
+   for(const {p,x,y} of frame){p.cx=x;p.cy=y}
+  }else for(const p of layout.values()){p.cx=p.x;p.cy=p.y}
   for(const p of layout.values()){
-   p.cx=p.ox+(p.x-p.ox)*t;p.cy=p.oy+(p.y-p.oy)*t;
-   p.el.setAttribute('transform',`translate(${p.cx} ${p.cy})`);
+   let scale='';
+   if(p.entering){
+    const u=clamp((phase-p.delay)/(1-p.delay),0,1);
+    const appear=1-(1-u)**3;
+    p.el.style.opacity=phase===1?'':String(appear);
+    p.el.style.pointerEvents=u?'':'none';
+    if(phase===1)p.el.classList.remove('g-arriving');
+    if(phase<1)scale=` scale(${.38+.62*appear})`;
+   }
+   p.el.setAttribute('transform',`translate(${p.cx} ${p.cy})${scale}`);
+  }
+  if(departures.length){
+   const u=clamp(phase/.7,0,1);
+   if(u===1)clearDepartures();
+   else for(const {el,edge,old,to} of departures){
+    const x=old.x+(to.cx-old.x)*u*u,y=old.y+(to.cy-old.y)*u*u;
+    set(el,{transform:`translate(${x} ${y}) scale(${1-u*.75})`,opacity:1-u});
+    set(edge,{d:`M${to.cx} ${to.cy}L${x} ${y}`,opacity:(1-u)*.4});
+   }
   }
   for(const e of links){
    const {a,b}=e,dx=b.cx-a.cx,dy=b.cy-a.cy,len=Math.hypot(dx,dy)||1;
+   if(a.entering||b.entering)e.el.style.opacity=phase===1?'':String(clamp((phase-b.delay)*1.5,0,.58));
    let ux=dx/len,uy=dy/len;
    const flow=e.extra==='task',bend=flow?Math.min(94,len*.28):0;
    const mx=(a.cx+b.cx)/2-uy*bend,my=(a.cy+b.cy)/2+ux*bend;
@@ -209,18 +276,25 @@ window.createAtlasGraph=()=>{
    const x2=b.cx-ux*(b.r+2),y2=b.cy-uy*(b.r+2);
    const d=len-a.r-b.r;
    if(flow){
-    e.path.setAttribute('d','M'+a.cx+' '+a.cy+'Q'+mx+' '+my+' '+b.cx+' '+b.cy);
+    // 曲线在圆周外结束，箭头沿切线，反向任务自动走另一侧。
+    const h=Math.hypot(mx-a.cx,my-a.cy)||1,tx=(b.cx-mx)/h,ty=(b.cy-my)/h;
+    const sx=a.cx+(mx-a.cx)/h*(a.r+3),sy=a.cy+(my-a.cy)/h*(a.r+3);
+    const ex=b.cx-tx*(b.r+5),ey=b.cy-ty*(b.r+5);
+    e.path.setAttribute('d',`M${sx} ${sy}Q${mx} ${my} ${ex} ${ey}`);
+    e.tip.setAttribute('d',`M${ex} ${ey}l${-tx*8+ty*3.6} ${-ty*8-tx*3.6}l${-ty*7.2} ${tx*7.2}Z`);
     continue;
    }
    e.path.setAttribute('d','M'+x+' '+y+'L'+x2+' '+y2);
    e.tip.setAttribute('d',d>13?`M${x2} ${y2}l${-ux*7+uy*3.1} ${-uy*7-ux*3.1}l${-uy*6.2} ${ux*6.2}Z`:'');
    set(e.text,{x:(x+x2)/2,y:(y+y2)/2,visibility:d>65?'visible':'hidden'});
   }
+  if(phase===1)for(const p of layout.values())p.entering=false;
  }
  function emphasize(id){
   const n=tree.get(id)||selected;
   const trail=new Set(path(n).map(x=>x.id));
   const neighbors=new Set();
+  svg.classList.toggle('g-hovering',Boolean(hoverId));
   for(const e of links){
    const along=trail.has(e.b.id)&&trail.has(e.a.id);
    const close=e.a.id===id||e.b.id===id;
@@ -242,18 +316,27 @@ window.createAtlasGraph=()=>{
   if(interrupted){settle([...layout.values()],hold);paint()}
   for(const p of layout.values()){p.ox=p.x;p.oy=p.y}
  }
- function travel(dest,now=false){
-  const start=performance.now(),from=view;
+ function travel(dest,now=false,layoutChange=false){
+  const start=performance.now(),from=view,anchor=layoutChange&&layout.get(selected.id);
+  const duration=layoutChange?345:215;
   const frame=time=>{
-   const f=now||more.matches?1:clamp((time-start)/310,0,1),t=1-(1-f)**3;
-   const mix=k=>from[k]+(dest[k]-from[k])*t;
-   paint(t);applyView({x:mix('x'),y:mix('y'),z:mix('z')});
+   const f=now||more.matches?1:clamp((time-start)/duration,0,1),t=1-(1-f)**3*(1+f);
+   if(layoutChange)paint(t,f);
+   // 以选中节点为视觉锚点，消除移动和缩放叠加造成的弧形漂移。
+   const z=from.z*(dest.z/from.z)**t;
+   const mix=(key,origin,rendered)=>{
+    if(!anchor)return from[key]+(dest[key]-from[key])*t;
+    const a=from[key]+from.z*anchor[origin],b=dest[key]+dest.z*anchor[key];
+    return a+(b-a)*t-z*anchor[rendered];
+   };
+   applyView(f===1?dest:{x:mix('x','ox','cx'),y:mix('y','oy','cy'),z});
    if(f<1)moving=requestAnimationFrame(frame);else moving=0;
   };
   cancelAnimationFrame(moving);frame(start);
  }
  function redraw(target='fit',immediate=false){
-  measure();hoverId='';arrange();
+  if(moving)stop();
+  measure();hoverId='';arrange(!immediate&&!more.matches);
   lines.replaceChildren();points.replaceChildren();links=[];
   for(const p of layout.values()){
    buildPoint(p);
@@ -262,8 +345,9 @@ window.createAtlasGraph=()=>{
   const seen=new Set();
   if(connections){
    for(const task of D.tasks){
-    for(let i=1;i<task.topics.length;i++){
-     const a=task.topics[i-1],b=task.topics[i],key=[a,b].sort().join('+');
+    const route=Atlas.routeTopics?.(task)||task.topics;
+    for(let i=1;i<route.length;i++){
+     const a=route[i-1],b=route[i],key=a+'>'+b;
      if(layout.has(a)&&layout.has(b)&&!seen.has(key)){
       seen.add(key);buildEdge(layout.get(a),layout.get(b),'task');
      }
@@ -276,8 +360,11 @@ window.createAtlasGraph=()=>{
   }
   if(!layout.has(selected.id))selected=tree.get(root);
   emphasize(selected.id);details(selected);
+  // 窄屏下切换到有分页的细类会改变底栏高度。先取最终画布尺寸，
+  // 避免 ResizeObserver 在动画首帧将视角直接重置到终点。
+  measure();
   const dest=target==='fit'?fit([...layout.values()]):target==='stay'?view:focus(target);
-  travel(dest,immediate);
+  travel(dest,immediate,true);
  }
  function choose(n,fromPanel=false){
   if(!n)return;
@@ -334,10 +421,18 @@ window.createAtlasGraph=()=>{
   const owner=asset?tree.get(n.parent):n;
   const count=owner.children.length,page=pages.get(owner.id)||0;
   const pager=count>cap&&expanded.has(owner.id)&&!['root','group'].includes(owner.type);
-  const routes=D.tasks.filter(r=>t&&r.topics.includes(t.id));
+  const routes=t?(Atlas.routesFor?.(data)||D.tasks.filter(r=>r.topics.includes(t.id))):[];
+  const routeButtons=routes.map(r=>`<button data-route="${esc(r.id)}" data-focus="${esc(n.id)}" title="${esc(r.title)}">${esc(r.title)} ↗</button>`).join('');
+  const inPanel=pager||routes.length>3||matchMedia('(max-width:920px)').matches;
+  if(routes.length&&inPanel){
+   const strip=document.createElement('div');
+   strip.className='g-related-tasks';
+   strip.innerHTML='<span>相关任务</span>'+routeButtons;
+   qs('.at-action',spot).before(strip);
+  }
   bar.innerHTML=`<span class="key-dot"></span><button data-reset>全图</button>${path(n).slice(1).map(a=>`<span>›</span><button data-go="${a.id}">${esc(a.title)}</button>`).join('')}
    ${pager?`<div class="g-pager"><button data-shift="-1" ${page===0?'disabled':''}>上一组</button><span>${page+1}/${Math.ceil(count/cap)}</span><button data-shift="1" ${(page+1)*cap>=count?'disabled':''}>下一组</button></div>`:
-    routes.length&&n.type==='topic'?`<span class="g-routes">${routes.slice(0,2).map(r=>`<button data-route="${r.id}">${esc(r.title)} ↗</button>`).join('')}</span>`:''}`;
+    routes.length&&!inPanel?`<span class="g-routes">${routeButtons}</span>`:''}`;
  }
  function reset(){
   stop();defaults();connections=false;qs('#graphHint').textContent='点击展开 · 再点收起';qs('#relations').setAttribute('aria-pressed','false');selected=tree.get('art')||tree.get(root);redraw('fit');
@@ -354,9 +449,10 @@ window.createAtlasGraph=()=>{
   }
  }
  spot.addEventListener('click',panelClick);bar.addEventListener('click',panelClick);
- function zoom(k,x=W/2,y=H/2){
+ function zoom(k,x=W/2,y=H/2,smooth=false){
   stop();const z=clamp(view.z*k,.12,3.5),a=z/view.z;
-  applyView({x:x+(view.x-x)*a,y:y+(view.y-y)*a,z});
+  const dest={x:x+(view.x-x)*a,y:y+(view.y-y)*a,z};
+  if(smooth)travel(dest);else applyView(dest);
  }
  function screen(e){const rect=svg.getBoundingClientRect();return {x:e.clientX-rect.left,y:e.clientY-rect.top}}
  const down=new Map();
@@ -382,7 +478,10 @@ window.createAtlasGraph=()=>{
   if(!gesture)return;
   const dx=pt.x-gesture.start.x,dy=pt.y-gesture.start.y;
   if(!gesture.drag&&Math.hypot(dx,dy)<5)return;
-  gesture.drag=true;svg.classList.add('g-drag');
+  if(!gesture.drag){
+   gesture.drag=true;svg.classList.add('g-drag');
+   if(gesture.p){hoverId=gesture.p.id;emphasize(hoverId);gesture.p.el.classList.add('g-held')}
+  }
   const p=gesture.p;
   if(!p){applyView({...view,x:gesture.view.x+dx,y:gesture.view.y+dy});return}
   moveNode(p,gesture.px+dx/view.z,gesture.py+dy/view.z);
@@ -391,7 +490,11 @@ window.createAtlasGraph=()=>{
   if(!down.has(e.pointerId))return;
   down.delete(e.pointerId);
   const old=gesture;gesture=null;pinch=null;
-  if(!down.size)svg.classList.remove('g-drag');
+  if(!down.size){
+   svg.classList.remove('g-drag');
+   qs('.g-held',svg)?.classList.remove('g-held');
+   if(!old||old.drag){hoverId='';emphasize(selected.id)}
+  }
   if(e.type==='pointerup'&&old&&!old.drag&&old.p)choose(old.p.n);
  }
  for(const type of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(type,finish);
@@ -418,14 +521,14 @@ window.createAtlasGraph=()=>{
  });
  qs('#relations').onclick=e=>{
   stop();connections=!connections;e.currentTarget.setAttribute('aria-pressed',String(connections));
-  qs('#graphHint').textContent=connections?'虚线连接同一任务中的相邻专题':'点击展开 · 再点收起';
+  qs('#graphHint').textContent=connections?'虚线箭头表示任务顺序':'点击展开 · 再点收起';
   redraw('stay',true);
  };
  qs('#overview').onclick=reset;
  qs('#fit').onclick=()=>{stop();travel(fit([...layout.values()]))};
- qs('#zoomIn').onclick=()=>zoom(1.23);
- qs('#zoomOut').onclick=()=>zoom(1/1.23);
- qs('#scale').onclick=()=>zoom(1/view.z);
+ qs('#zoomIn').onclick=()=>zoom(1.23,W/2,H/2,true);
+ qs('#zoomOut').onclick=()=>zoom(1/1.23,W/2,H/2,true);
+ qs('#scale').onclick=()=>zoom(1/view.z,W/2,H/2,true);
  function wide(on){
   board.classList.toggle('g-wide',on);document.body.classList.toggle('g-iswide',on);
   const btn=qs('#widen');btn.title=on?'退出大图':'放大画布';set(btn,{'aria-pressed':String(on),'aria-label':btn.title});
@@ -440,6 +543,6 @@ window.createAtlasGraph=()=>{
  return {
   reveal(id){if(tree.has(id))choose(tree.get(id),true)},
   show(){shown=true;net.replaceChildren(svg);redraw('fit',true);watcher.observe(svg)},
-  hide(){shown=false;stop();watcher.disconnect();wide(false);gesture=null;pinch=null;down.clear()}
+  hide(){shown=false;stop();watcher.disconnect();wide(false);gesture=null;pinch=null;down.clear();svg.classList.remove('g-drag')}
  };
 };

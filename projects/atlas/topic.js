@@ -75,10 +75,10 @@
  }
  function relations(t){
    const rel=(t?.related||[]).map(k=>items.get(k)).filter(Boolean);
-   const routes=D.tasks.filter(r=>r.topics.includes(id));
-   const other=[...new Set(routes.flatMap(r=>r.topics).filter(x=>x!==id))];
+   const routes=Atlas.routesFor?.(t||n)||D.tasks.filter(r=>r.topics.includes(id));
+   const other=[...new Set(routes.flatMap(r=>Atlas.routeTopics?.(r)||r.topics).filter(x=>x!==id))];
    if(!other.length)other.push(...categories(g.id).map(u=>u.id).filter(x=>x!==id));
-   qs('#neighbors').innerHTML=`<h2>沿图谱继续</h2><div class="at-line">${rel.map(r=>`<a href="${itemURL(r)}">${esc(r.name)} ↗</a>`).join('')}${routes.map(r=>`<a class="at-btn" href="${root}index.html?route=${r.id}#map">${esc(r.title)}路线 →</a>`).join('')}${other.map(k=>`<a href="${topicURL(k)}">${esc(nodes.get(k).title)} ↗</a>`).join('')}</div>`;
+   qs('#neighbors').innerHTML=`<h2>沿图谱继续</h2><div class="at-line">${rel.map(r=>`<a href="${itemURL(r)}">${esc(r.name)} ↗</a>`).join('')}${routes.map(r=>`<a class="at-btn" href="${root}index.html?route=${r.id}&amp;focus=${encodeURIComponent(t?.id||id)}#map">${esc(r.title)}路线 →</a>`).join('')}${other.map(k=>`<a href="${topicURL(k)}">${esc(nodes.get(k).title)} ↗</a>`).join('')}</div>`;
  }
  function card(t){
   const img=preview(t);
